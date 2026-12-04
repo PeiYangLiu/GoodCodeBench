@@ -1,0 +1,53 @@
+# Example endpoint configuration for candidate solvers and the official 3-family judge panel.
+# Supports any OpenAI-compatible API (OpenAI, Anthropic, Google, xAI, DeepSeek, LiteLLM, vLLM, SGLang).
+# Every model uses its highest natively supported reasoning/thinking tier and output token limit.
+endpoints:
+  # Official 3-family judge panel (also usable as candidate models)
+  gpt-6-astra:
+    base_url: "https://api.openai.com/v1"
+    api_model: "gpt-6-astra"
+    reasoning_effort: "max"       # OpenAI GPT-6* highest native tier
+    max_tokens: 128000
+  claude-fable-5.2:
+    base_url: "https://api.anthropic.com/v1"
+    api_model: "claude-fable-5.2"
+    reasoning_effort: "max"       # Anthropic Claude 5* adaptive thinking at max effort
+    max_tokens: 128000
+  gemini-4-carbon:
+    base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
+    api_model: "gemini-4-carbon"
+    reasoning_effort: "high"      # Highest tier supported by Gemini 4 Carbon (no "max" tier)
+    max_tokens: 64000
+
+  # Example additional proprietary & open-weight candidate models
+  grok-4.7:
+    base_url: "https://api.x.ai/v1"
+    api_model: "grok-4.7"
+    reasoning_effort: "xhigh"     # Highest tier supported by Grok-4.7 (no "max" tier)
+    max_tokens: 128000
+  deepseek-v4.1-flash-1017:
+    base_url: "https://api.deepseek.com/v1"
+    api_model: "deepseek-v4.1-flash-1017"
+    reasoning_effort: "max"
+    max_tokens: 65536
+  kimi-k3:
+    base_url: "https://api.moonshot.cn/v1"
+    api_model: "kimi-k3"
+    reasoning_effort: "max"
+    max_tokens: 65536
+  glm-5.3:
+    base_url: "https://open.bigmodel.cn/api/paas/v4"
+    api_model: "glm-5.3"
+    reasoning_effort: "max"
+    max_tokens: 65536
+  local-vllm-qwen:
+    base_url: "http://127.0.0.1:8000/v1"
+    api_key: "EMPTY"
+    api_model: "Qwen/Qwen3.8-27B"
+    reasoning_effort: null        # Native thinking enabled via chat_template_kwargs
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: true
+        clear_thinking: false
+        preserve_thinking: true
+    max_tokens: 65536
