@@ -183,7 +183,7 @@ def default_thinking_extra_body(model_name: str) -> dict[str, Any] | None:
 
 def default_max_output_tokens(model_name: str) -> int:
     low = (model_name or "").lower()
-    if low.startswith(("gpt-6", "grok-4", "claude-opus-5", "claude-fable-5")):
+    if low.startswith(("gpt-6", "grok-4", "claude-opus-5", "claude-fable-5", "kimi-k3.1")):
         return 128000
     if low.startswith("gemini-4-carbon"):
         return 64000

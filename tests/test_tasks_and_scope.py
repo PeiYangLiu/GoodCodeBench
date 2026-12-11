@@ -114,6 +114,8 @@ class TestTasksAndCleanliness(unittest.TestCase):
         self.assertEqual(judges.default_max_reasoning_effort("gemini-4-carbon"), "high")
         self.assertEqual(judges.default_max_reasoning_effort("gemini-3.8-flash"), "high")
         self.assertEqual(judges.default_max_reasoning_effort("kimi-k3"), "max")
+        self.assertEqual(judges.default_max_reasoning_effort("kimi-k3.1-pro"), "max")
+        self.assertEqual(judges.default_max_output_tokens("kimi-k3.1-pro"), 128000)
         self.assertEqual(judges.default_max_reasoning_effort("glm-5.3"), "max")
         self.assertIsNone(judges.default_thinking_extra_body("glm-5.3"))
         self.assertIsNone(judges.default_max_reasoning_effort("qwen3.8-27b"))

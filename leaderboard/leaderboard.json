@@ -4,11 +4,11 @@
   "n_repos": 91,
   "n_languages": 13,
   "n_lanes": 7,
-  "n_models": 13,
-  "n_runs": 1300,
-  "gate1_total": 1172,
-  "resolved_3of3_total": 570,
-  "green_test_traps_total": 602,
+  "n_models": 14,
+  "n_runs": 1400,
+  "gate1_total": 1269,
+  "resolved_3of3_total": 611,
+  "green_test_traps_total": 658,
   "official_3family_judge_panel": [
     "gpt-6-astra",
     "claude-fable-5.2",
@@ -119,6 +119,23 @@
     },
     {
       "rank": 7,
+      "model_id": "kimi-k3.1-pro",
+      "display_name": "Kimi-K3.1-Pro",
+      "type": "Open-weight",
+      "reasoning_setting": "max",
+      "tasks": 100,
+      "gate1_passed": 97,
+      "resolved_3of3": 41,
+      "ci95_low": 31,
+      "ci95_high": 51,
+      "resolved_over_gate1_pct": 42.3,
+      "lofo_resolved": 41,
+      "gate1_abort": 0,
+      "gate1_scope_fail": 0,
+      "gate1_test_fail": 3
+    },
+    {
+      "rank": 8,
       "model_id": "gpt-6-luna",
       "display_name": "GPT-6 Luna",
       "type": "Proprietary",
@@ -135,7 +152,7 @@
       "gate1_test_fail": 2
     },
     {
-      "rank": 8,
+      "rank": 9,
       "model_id": "kimi-k3",
       "display_name": "Kimi-K3",
       "type": "Open-weight",
@@ -152,7 +169,7 @@
       "gate1_test_fail": 3
     },
     {
-      "rank": 9,
+      "rank": 10,
       "model_id": "glm-5.3",
       "display_name": "GLM-5.3",
       "type": "Open-weight",
@@ -169,7 +186,7 @@
       "gate1_test_fail": 4
     },
     {
-      "rank": 10,
+      "rank": 11,
       "model_id": "deepseek-v4.1-flash-1017",
       "display_name": "DeepSeek-V4.1-Flash-1017",
       "type": "Open-weight",
@@ -186,7 +203,7 @@
       "gate1_test_fail": 2
     },
     {
-      "rank": 11,
+      "rank": 12,
       "model_id": "gemini-3.8-flash",
       "display_name": "Gemini 3.8 Flash",
       "type": "Proprietary",
@@ -203,7 +220,7 @@
       "gate1_test_fail": 3
     },
     {
-      "rank": 12,
+      "rank": 13,
       "model_id": "qwen3.8-27b",
       "display_name": "Qwen3.8-27B",
       "type": "Open-weight",
@@ -220,7 +237,7 @@
       "gate1_test_fail": 2
     },
     {
-      "rank": 13,
+      "rank": 14,
       "model_id": "gemma-4-31b-it",
       "display_name": "Gemma-4-31B-IT",
       "type": "Open-weight",
@@ -236,74 +253,5 @@
       "gate1_scope_fail": 5,
       "gate1_test_fail": 38
     }
-  ],
-  "static_metrics_strata": {
-    "u3_pass": {
-      "n": 547,
-      "cc_max": -1.51,
-      "cc_mean": -0.307,
-      "nloc_max": -8.53,
-      "dup_pp": -1.98
-    },
-    "lt3_trap": {
-      "n": 590,
-      "cc_max": -0.85,
-      "cc_mean": -0.144,
-      "nloc_max": -8.19,
-      "dup_pp": -0.73
-    },
-    "k2": {
-      "n": 278,
-      "cc_max": -1.01,
-      "cc_mean": -0.102,
-      "nloc_max": -11.49,
-      "dup_pp": -1.16
-    },
-    "k1": {
-      "n": 100,
-      "cc_max": -0.51,
-      "cc_mean": -0.24,
-      "nloc_max": -2.55,
-      "dup_pp": -0.1
-    },
-    "k0": {
-      "n": 212,
-      "cc_max": -0.78,
-      "cc_mean": -0.155,
-      "nloc_max": -6.52,
-      "dup_pp": -0.5
-    }
-  },
-  "categories": {
-    "modularity": 33,
-    "complexity": 18,
-    "api_design": 25,
-    "duplication": 20,
-    "readability": 1,
-    "testability": 3
-  },
-  "lanes": {
-    "csharp": 11,
-    "jvm": 19,
-    "native": 25,
-    "rust": 20,
-    "tsjs": 7,
-    "gopy": 11,
-    "scripted": 7
-  },
-  "languages": {
-    "C#": 11,
-    "Java": 9,
-    "C++": 17,
-    "Scala": 8,
-    "Rust": 20,
-    "JavaScript": 2,
-    "Go": 11,
-    "C/C++": 8,
-    "PHP": 5,
-    "Ruby": 1,
-    "Kotlin": 2,
-    "TypeScript": 5,
-    "Swift": 1
-  }
+  ]
 }

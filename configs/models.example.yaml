@@ -30,6 +30,11 @@ endpoints:
     api_model: "deepseek-v4.1-flash-1017"
     reasoning_effort: "max"
     max_tokens: 65536
+  kimi-k3.1-pro:
+    base_url: "https://api.moonshot.cn/v1"
+    api_model: "kimi-k3.1-pro"
+    reasoning_effort: "max"
+    max_tokens: 128000
   kimi-k3:
     base_url: "https://api.moonshot.cn/v1"
     api_model: "kimi-k3"
