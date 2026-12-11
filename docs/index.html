@@ -41,14 +41,11 @@
     <!-- Hero Band -->
     <section class="hero">
       <div class="container">
-        <div class="hero-head">
-          <div class="hero-brand-row">
-            <img class="hero-logo" src="assets/logo_light.png" alt="GoodCodeBench" />
-            <span class="hero-pill">arXiv:2612.07307 &middot; 100 Tasks &middot; 91 Repos &middot; 13 Languages</span>
-          </div>
+        <div class="hero-center">
+          <img class="hero-logo" src="assets/logo_light.png" alt="GoodCodeBench" />
           <h1 class="hero-title">Evaluating Repository-Level Maintainability Agents from Real Code Reviews</h1>
           <p class="hero-sub">
-            Passing existing tests is necessary, but far from sufficient for production code. GoodCodeBench measures whether coding agents resolve real <strong>Pass-to-Pass</strong> pull-request design critiques without falling into the <strong>Green-Test Trap</strong>.
+            Passing existing tests is necessary, but far from sufficient for production code. GoodCodeBench benchmarks coding agents on <strong>100 real Pass-to-Pass pull-request reviews</strong> across 91 GitHub repositories and 13 languages.
           </p>
           <div class="hero-authors">
             <strong>Peiyang Liu</strong><sup>1,2,*</sup> &middot;
@@ -58,15 +55,15 @@
             <strong>Xi Wang</strong><sup>2</sup> &middot;
             <strong>Wei Ye</strong><sup>1,&dagger;</sup>
             <div class="hero-affils">
-              <sup>1</sup> National Engineering Research Center for Software Engineering, Peking University &nbsp;&middot;&nbsp;
+              <sup>1</sup> NERCSE, Peking University &nbsp;&middot;&nbsp;
               <sup>2</sup> School of Software and Microelectronics, Peking University &nbsp;&middot;&nbsp;
               <sup>3</sup> Microsoft Research &nbsp;&middot;&nbsp;
-              <sup>*</sup>Work done during internship at MSR &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding author
+              <sup>*</sup>Internship at MSR &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding author
             </div>
           </div>
           <div class="hero-cta-row">
             <a class="btn btn-primary" href="https://arxiv.org/abs/2612.07307" target="_blank" rel="noopener">
-              <i data-lucide="file-text"></i><span>Paper (arXiv)</span>
+              <i data-lucide="file-text"></i><span>arXiv:2612.07307</span>
             </a>
             <a class="btn" href="https://github.com/PeiYangLiu/GoodCodeBench" target="_blank" rel="noopener">
               <i data-lucide="github"></i><span>Code &amp; Harness</span>
@@ -78,26 +75,26 @@
               <i data-lucide="lock"></i><span>Gated Runs (1,258 Patches)</span>
             </a>
             <a class="btn" href="https://hub.docker.com/r/ttv56/goodcodebench" target="_blank" rel="noopener">
-              <i data-lucide="box"></i><span>Docker Hub (100 Images)</span>
+              <i data-lucide="box"></i><span>100 Docker Images</span>
             </a>
           </div>
         </div>
 
         <div class="stat-strip" aria-label="Headline benchmark findings">
           <div class="stat-cell">
-            <div class="stat-num">90.6% <span style="font-size:0.9rem;font-weight:600;color:#64748b;">(1,269 / 1,400)</span></div>
-            <div class="stat-label">Compile &amp; Keep Existing Tests Green (Gate 1)</div>
-            <div class="stat-note">11 of 14 models clear Gate 1 on 93&ndash;98 of 100 tasks</div>
+            <div class="stat-num">90.6%<span class="stat-frac">(1,269 / 1,400)</span></div>
+            <div class="stat-label">Keep Existing Tests Green (Gate 1)</div>
+            <div class="stat-note">11 of 14 models clear Gate 1 on 93&ndash;98 tasks</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-num trap">51.9% <span style="font-size:0.9rem;font-weight:600;color:#64748b;">(658 / 1,269)</span></div>
+            <div class="stat-num trap">51.9%<span class="stat-frac">(658 / 1,269)</span></div>
             <div class="stat-label">Fall Into the Green-Test Trap</div>
-            <div class="stat-note">Over half of test-passing patches still fail maintainability review</div>
+            <div class="stat-note">Over half of green builds still fail maintainability review</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-num resolved">43.6% <span style="font-size:0.9rem;font-weight:600;color:#64748b;">(611 / 1,400)</span></div>
-            <div class="stat-label">Unanimously Resolved (3/3 Judge Families)</div>
-            <div class="stat-note">Models with &gt;95% green builds drop as low as 26% resolved</div>
+            <div class="stat-num resolved">43.6%<span class="stat-frac">(611 / 1,400)</span></div>
+            <div class="stat-label">Unanimously Resolved (3/3 Judges)</div>
+            <div class="stat-note">Models with &gt;95% green builds drop as low as 26%</div>
           </div>
         </div>
       </div>
@@ -106,60 +103,66 @@
     <!-- Leaderboard Band -->
     <section id="leaderboard" class="band band-alt">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">14-Model Official Leaderboard (1,400 Offline Runs)</h2>
-            <p class="section-desc">
-              Unified offline <code>mini-swe-agent</code> harness at each model's highest native reasoning tier. A patch is <strong>Resolved</strong> only when it clears Gate 1 (<code>C</code>) and wins unanimous <strong>3/3 approval</strong> across OpenAI (<code>gpt-6-astra</code>), Anthropic (<code>claude-fable-5.2</code>), and Google (<code>gemini-4-carbon</code>).
-            </p>
-          </div>
-          <div class="segmented" role="tablist" aria-label="Leaderboard view">
-            <button class="seg-btn active" data-lb-view="table" role="tab" aria-selected="true">Interactive Table</button>
-            <button class="seg-btn" data-lb-view="chart" role="tab" aria-selected="false">Paper Chart</button>
-            <button class="seg-btn" data-lb-view="matrix" role="tab" aria-selected="false">Category &amp; Lane Matrix</button>
-          </div>
+        <div class="section-header">
+          <h2 class="section-title">14-Model Official Leaderboard (1,400 Offline Runs)</h2>
+          <p class="section-desc">
+            Evaluated in identical offline <code>mini-swe-agent</code> containers at each model's highest native reasoning tier. A patch is <strong>Resolved</strong> only when it clears Gate 1 (<code>C</code>) and wins unanimous <strong>3/3 approval</strong> across OpenAI (<code>gpt-6-astra</code>), Anthropic (<code>claude-fable-5.2</code>), and Google (<code>gemini-4-carbon</code>).
+          </p>
         </div>
 
-        <div id="lb-controls" class="controls-bar">
-          <div class="segmented" role="group" aria-label="Model type filter">
-            <button class="seg-btn active" data-type-filter="all">All Models (14)</button>
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <div class="segmented" role="tablist" aria-label="Leaderboard view">
+              <button class="seg-btn active" data-lb-view="table" role="tab" aria-selected="true">Table</button>
+              <button class="seg-btn" data-lb-view="chart" role="tab" aria-selected="false">Chart</button>
+              <button class="seg-btn" data-lb-view="matrix" role="tab" aria-selected="false">Category &amp; Lane</button>
+            </div>
+            <div id="matrix-mode-wrap" class="segmented hidden" role="group" aria-label="Matrix dimension">
+              <button class="seg-btn active" data-matrix-dim="cats">Categories (6)</button>
+              <button class="seg-btn" data-matrix-dim="lanes">Docker Lanes (7)</button>
+            </div>
+          </div>
+          <div id="type-filter-wrap" class="segmented" role="group" aria-label="Model type filter">
+            <button class="seg-btn active" data-type-filter="all">All (14)</button>
             <button class="seg-btn" data-type-filter="prop">Proprietary (8)</button>
             <button class="seg-btn" data-type-filter="open">Open-Weight (6)</button>
           </div>
-          <div id="matrix-mode-wrap" class="segmented hidden" role="group" aria-label="Matrix dimension">
-            <button class="seg-btn active" data-matrix-dim="cats">By Category (6)</button>
-            <button class="seg-btn" data-matrix-dim="lanes">By Docker Lane (7)</button>
-          </div>
-          <div style="font-size:0.8rem;color:#64748b;">
-            McNemar-Holm separates <strong>53 / 91</strong> model pairs (<em>p</em><sub>Holm</sub> &lt; 0.05) &middot;
-            <a href="https://github.com/PeiYangLiu/GoodCodeBench/tree/main/leaderboard" target="_blank" rel="noopener">Raw CSVs</a>
-          </div>
         </div>
 
-        <!-- View 1: Sortable Table -->
-        <div id="lb-view-table" class="table-wrap">
-          <table class="data-table" id="lb-table">
-            <thead>
-              <tr>
-                <th class="num sortable" data-sort="rank">#</th>
-                <th>Model &amp; Reasoning Tier</th>
-                <th>Type</th>
-                <th class="num sortable" data-sort="c">Gate 1 (C)</th>
-                <th class="sortable sorted" data-sort="u3">Resolved (3/3) &#9662;</th>
-                <th class="num">95% CI</th>
-                <th class="num sortable" data-sort="res_over_c">Res. / C</th>
-                <th class="num sortable" data-sort="lofo">LOFO</th>
-                <th class="num sortable" data-sort="med_steps">Med. Steps</th>
-                <th class="num sortable" data-sort="cc_max">&Delta;CC<sub>max</sub></th>
-                <th class="num sortable" data-sort="dup_pp">&Delta;Clone</th>
-              </tr>
-            </thead>
-            <tbody id="lb-tbody"></tbody>
-          </table>
+        <!-- View 1: Clean 9-Column Sortable Table (no horizontal overflow on desktop) -->
+        <div id="lb-view-table">
+          <div class="table-wrap">
+            <table class="data-table" id="lb-table">
+              <thead>
+                <tr>
+                  <th class="num sortable" data-sort="rank">#</th>
+                  <th>Model &amp; Native Reasoning</th>
+                  <th class="num sortable" data-sort="c">Gate 1 (C)</th>
+                  <th class="sortable sorted" data-sort="u3">Resolved (3/3) &#9662;</th>
+                  <th class="num">95% CI</th>
+                  <th class="num sortable" data-sort="res_over_c">Res. / C</th>
+                  <th class="num sortable" data-sort="lofo">LOFO</th>
+                  <th class="num sortable" data-sort="med_steps">Steps</th>
+                  <th class="num sortable" data-sort="cc_max">&Delta;CC<sub>max</sub></th>
+                </tr>
+              </thead>
+              <tbody id="lb-tbody"></tbody>
+            </table>
+          </div>
+          <div class="table-legend">
+            <div class="legend-inline">
+              <span class="legend-item"><span class="model-dot prop"></span>Proprietary (8)</span>
+              <span class="legend-item"><span class="model-dot open"></span>Open-Weight (6)</span>
+            </div>
+            <div>
+              McNemar-Holm separates <strong>53 / 91</strong> pairs (<em>p</em><sub>Holm</sub> &lt; 0.05) &middot;
+              <a href="https://github.com/PeiYangLiu/GoodCodeBench/tree/main/leaderboard" target="_blank" rel="noopener">Download CSVs</a>
+            </div>
+          </div>
         </div>
 
         <!-- View 2: Paper Chart -->
-        <div id="lb-view-chart" class="figure-block hidden">
+        <div id="lb-view-chart" class="figure-block hidden" style="margin-top:0;">
           <div class="figure-frame">
             <img src="assets/leaderboard.png" alt="GoodCodeBench 14-Model Leaderboard" />
           </div>
@@ -181,13 +184,11 @@
     <!-- Green-Test Trap & Real Case Studies -->
     <section id="trap" class="band">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">Inside the Green-Test Trap</h2>
-            <p class="section-desc">
-              Unit tests check covered input-output cases while staying blind to internal structure and untested exit paths. Explore five real pull requests from GoodCodeBench where frontier models kept CI green yet failed maintainability review.
-            </p>
-          </div>
+        <div class="section-header">
+          <h2 class="section-title">Inside the Green-Test Trap</h2>
+          <p class="section-desc">
+            Unit tests verify covered input-output cases while missing structural shortcuts and untested paths. Inspect five real pull requests where frontier models kept CI green yet failed code review.
+          </p>
         </div>
 
         <div class="case-tabs" id="case-tabs" role="tablist" aria-label="Case studies"></div>
@@ -198,7 +199,7 @@
             <img src="assets/pipeline.png" alt="GoodCodeBench workflow and MariaDB#3600 example" />
           </div>
           <p class="figure-caption">
-            <strong>Figure 1.</strong> End-to-end Pass-to-Pass evaluation illustrated on <code>MariaDB#3600</code> (<code>mysqlbinlog</code>): all three flagship judge models pass local tests while silently dropping remote-stream GTID warnings, whereas GPT-6.1 Terra and GPT-6.1 Sol guard every exit path.
+            <strong>Figure 1.</strong> Pass-to-Pass workflow illustrated on <code>MariaDB#3600</code> (<code>mysqlbinlog</code>): all three flagship judge models pass local tests while dropping remote-stream GTID warnings, whereas GPT-6.1 Terra and GPT-6.1 Sol guard all exit paths.
           </p>
         </div>
 
@@ -207,7 +208,7 @@
             <img src="assets/failure_anatomy.png" alt="Defect breakdown and static maintainability deltas across 1,231 green builds" />
           </div>
           <p class="figure-caption">
-            <strong>Figure 2.</strong> Across all 658 Green-Test Traps, judges flag regressions or debt in 78.1% and silent behavioral drift in 64.7%. On the 1,231 green builds across 97 tasks with measurable target-file functions, Resolved patches (<code>n=585</code>) achieve significantly larger complexity and clone reductions than Green-Test Traps (<code>n=646</code>; all four Mann-Whitney <em>p</em> &le; 0.018 one-sided, <em>p</em> &le; 0.037 two-sided).
+            <strong>Figure 2.</strong> Defect rates across all 658 Green-Test Traps (left) and paired static complexity/clone reductions across the 1,231 green builds with measurable target-file functions (right; Resolved <code>n=585</code> vs. Traps <code>n=646</code>, all Mann-Whitney <em>p</em> &le; 0.018 one-sided, <em>p</em> &le; 0.037 two-sided).
           </p>
         </div>
       </div>
@@ -216,13 +217,11 @@
     <!-- Three-Stage Pipeline & Judge Panel -->
     <section id="pipeline" class="band band-alt">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">Three-Stage Evaluation &amp; Cross-Family Bias Control</h2>
-            <p class="section-desc">
-              Real code reviews have no single canonical diff, and single LLM judges favor verbose edits and their own model family (Claude Fable 5.2 approves 100% of its own green builds; Gemini 4 Carbon approves 92.7%). GoodCodeBench combines deterministic execution, 3/3 cross-family unanimity, and static analysis.
-            </p>
-          </div>
+        <div class="section-header">
+          <h2 class="section-title">Three-Stage Evaluation &amp; Cross-Family Bias Control</h2>
+          <p class="section-desc">
+            Because real reviews have no single canonical diff and single LLM judges exhibit self-preference and verbosity bias (Claude Fable 5.2 approves 100% of its own green builds; Gemini 4 Carbon approves 92.7%), GoodCodeBench pairs deterministic execution with 3/3 cross-family unanimity and static telemetry.
+          </p>
         </div>
 
         <div class="stage-grid">
@@ -230,21 +229,21 @@
             <div class="stage-kicker">GATE 1 &middot; DETERMINISTIC (C)</div>
             <h3>Offline Build, Scope &amp; Tests</h3>
             <p>
-              Replays <code>candidate.patch</code> inside a network-isolated Docker container (<code>--network=none</code>) at pre-review commit <code>s</code> with post-review Git history stripped. Enforces production-file scope (plus whitelisted call-site sync on 23 tasks) and verifies minimum executed test counts across 10 build/test runners. Filters 131 broken runs (28 aborts, 34 scope fails, 69 test fails).
+              Replays <code>candidate.patch</code> inside an offline container (<code>--network=none</code>) with post-review Git history stripped. Enforces production-file scope (plus whitelisted call-site sync on 23 tasks) and verifies minimum executed test counts across 10 runners. Filters 131 broken runs (28 aborts, 34 scope fails, 69 test fails).
             </p>
           </div>
           <div class="stage-col stage-2">
             <div class="stage-kicker">GATE 2 &middot; 3-FAMILY PANEL (J)</div>
             <h3>Unanimous Cross-Family Audit</h3>
             <p>
-              Every Gate-1 green build (<code>1,269</code> patches) is independently audited by <strong>GPT-6 Astra</strong>, <strong>Claude Fable 5.2</strong>, and <strong>Gemini 4 Carbon</strong> using anonymized diffs, downstream callers, and a grader-only human reference commit to verify completeness while accepting valid alternative designs. Unanimity blocks all 10 lone self-approvals.
+              Every Gate-1 green build (<code>1,269</code> patches) is independently audited by <strong>GPT-6 Astra</strong>, <strong>Claude Fable 5.2</strong>, and <strong>Gemini 4 Carbon</strong> using anonymized diffs, downstream callers, and a grader-only human reference commit to check completeness while allowing valid alternative designs. Blocks all 10 lone self-approvals.
             </p>
           </div>
           <div class="stage-col stage-3">
             <div class="stage-kicker">AXIS 3 &middot; STATIC TELEMETRY (O)</div>
             <h3>Complexity &amp; Clone Reduction</h3>
             <p>
-              Runs deterministic Lizard and Pygments analysis on each task's reviewed target file across all <code>1,231</code> green builds with measurable functions (97 tasks; 3 declaration-only files excluded) to track paired shifts in &Delta;CC<sub>max</sub>, &Delta;CC<sub>mean</sub>, &Delta;NLOC<sub>max</sub>, and Type-1 token clones.
+              Runs deterministic Lizard and Pygments analysis on each task's reviewed target file across the <code>1,231</code> green builds with measurable functions (97 tasks; 3 declaration-only files excluded) to measure paired shifts in &Delta;CC<sub>max</sub>, &Delta;CC<sub>mean</sub>, &Delta;NLOC<sub>max</sub>, and Type-1 token clones.
             </p>
           </div>
         </div>
@@ -260,7 +259,7 @@
             <img src="assets/composition.png" alt="GoodCodeBench composition across 7 Docker lanes, 13 languages, 6 categories, and 2022-2026 PRs" />
           </div>
           <p class="figure-caption">
-            <strong>Figure 3.</strong> Benchmark topography: 100 executable PR review tasks across 91 GitHub repositories, 7 offline Docker lanes, 13 programming languages (86% statically typed), 6 maintainability categories, and 2022&ndash;2026 pull requests (27 from 2025&ndash;2026, showing no temporal contamination cliff).
+            <strong>Figure 3.</strong> Benchmark topography: 100 executable PR review tasks across 91 GitHub repositories, 7 offline Docker lanes, 13 programming languages (86% statically typed), 6 maintainability categories, and 2022&ndash;2026 PRs (27 from 2025&ndash;2026, showing no temporal contamination cliff).
           </p>
         </div>
       </div>
@@ -269,31 +268,34 @@
     <!-- Interactive 100-Task Explorer -->
     <section id="tasks" class="band">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">100-Task Benchmark Explorer</h2>
-            <p class="section-desc">
-              Search and inspect every task in GoodCodeBench &mdash; including verbatim maintainer review comments, pre-review commit anchors, test call-site policies, and offline Docker image tags.
-            </p>
-          </div>
+        <div class="section-header">
+          <h2 class="section-title">100-Task Benchmark Explorer</h2>
+          <p class="section-desc">
+            Filter and inspect every task in GoodCodeBench &mdash; including verbatim maintainer review requests, pre-review commit links, test call-site policies, and offline Docker tags.
+          </p>
         </div>
 
-        <div class="filter-row">
-          <input id="task-search" class="filter-input" type="search" placeholder="Search repo, task ID, file, or review comment..." aria-label="Search tasks" />
-          <select id="filter-lane" class="filter-select" aria-label="Filter by lane"><option value="">All Lanes (7)</option></select>
-          <select id="filter-cat" class="filter-select" aria-label="Filter by category"><option value="">All Categories (6)</option></select>
-          <select id="filter-lang" class="filter-select" aria-label="Filter by language"><option value="">All Languages (13)</option></select>
-          <select id="filter-year" class="filter-select" aria-label="Filter by year"><option value="">All Years</option></select>
-          <select id="filter-sync" class="filter-select" aria-label="Filter by test policy">
-            <option value="">All Test Policies</option>
-            <option value="zero">Zero-test-edit (77)</option>
-            <option value="sync">Call-site sync (23)</option>
-          </select>
+        <div class="task-filters">
+          <div class="task-search-row">
+            <input id="task-search" class="filter-input" type="search" placeholder="Search repository, task ID, reviewed file, or review comment..." aria-label="Search tasks" />
+            <button id="task-reset" class="btn" type="button">Reset</button>
+          </div>
+          <div class="task-select-grid">
+            <select id="filter-lane" class="filter-select" aria-label="Filter by lane"><option value="">All Lanes (7)</option></select>
+            <select id="filter-cat" class="filter-select" aria-label="Filter by category"><option value="">All Categories (6)</option></select>
+            <select id="filter-lang" class="filter-select" aria-label="Filter by language"><option value="">All Languages (13)</option></select>
+            <select id="filter-year" class="filter-select" aria-label="Filter by year"><option value="">All Years</option></select>
+            <select id="filter-sync" class="filter-select" aria-label="Filter by test policy">
+              <option value="">All Test Policies</option>
+              <option value="zero">Zero-test-edit (77)</option>
+              <option value="sync">Call-site sync (23)</option>
+            </select>
+          </div>
         </div>
 
         <div class="filter-status">
           <span id="task-count">Loading 100 tasks...</span>
-          <button id="task-reset" class="seg-btn" type="button" style="border:1px solid var(--border-strong);background:var(--bg);">Reset Filters</button>
+          <span>Click any row to inspect the verbatim review comment and Docker tag</span>
         </div>
 
         <div class="task-list" id="task-list"></div>
@@ -301,24 +303,24 @@
       </div>
     </section>
 
-    <!-- Quickstart & Citation -->
+    <!-- Quickstart & Citation (strictly aligned top & bottom!) -->
     <section id="citation" class="band band-alt">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">Quickstart &amp; Citation</h2>
-            <p class="section-desc">
-              All 100 offline Docker images (with pinned SHA-256 digests), open-source harness, leaderboard telemetry, and gated candidate patches are publicly released.
-            </p>
-          </div>
+        <div class="section-header">
+          <h2 class="section-title">Quickstart &amp; Citation</h2>
+          <p class="section-desc">
+            All 100 offline Docker images (with pinned SHA-256 digests), open-source evaluation harness, leaderboard CSVs, and gated candidate patches are publicly released.
+          </p>
         </div>
 
         <div class="two-col-code">
-          <div>
-            <div class="segmented" style="margin-bottom:10px;" role="tablist" aria-label="Quickstart tabs">
-              <button class="seg-btn active" data-qs-tab="install">Install &amp; Pull</button>
-              <button class="seg-btn" data-qs-tab="run">Evaluate Model</button>
-              <button class="seg-btn" data-qs-tab="hf">HF Datasets</button>
+          <div class="code-col">
+            <div class="code-col-head">
+              <div class="segmented" role="tablist" aria-label="Quickstart tabs">
+                <button class="seg-btn active" data-qs-tab="install">Install &amp; Pull</button>
+                <button class="seg-btn" data-qs-tab="run">Evaluate Model</button>
+                <button class="seg-btn" data-qs-tab="hf">HF Datasets</button>
+              </div>
             </div>
             <div class="code-box">
               <button class="copy-btn" data-copy-target="qs-code" type="button"><i data-lucide="copy"></i><span>Copy</span></button>
@@ -326,8 +328,11 @@
             </div>
           </div>
 
-          <div>
-            <div style="font-size:0.84rem;font-weight:700;color:var(--ink);margin:8px 0 12px;">BibTeX Citation</div>
+          <div class="code-col">
+            <div class="code-col-head">
+              <span class="code-col-title">BibTeX Citation</span>
+              <span class="toolbar-note">arXiv:2612.07307</span>
+            </div>
             <div class="code-box">
               <button class="copy-btn" data-copy-target="bibtex-code" type="button"><i data-lucide="copy"></i><span>Copy</span></button>
               <pre id="bibtex-code">@misc{liu2026goodcodebench,
@@ -349,7 +354,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>GoodCodeBench &middot; Framework &amp; metadata under MIT License &middot; Upstream repositories retain their original licenses.</div>
-      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <div class="footer-links">
         <a href="https://arxiv.org/abs/2612.07307" target="_blank" rel="noopener">arXiv:2612.07307</a>
         <a href="https://github.com/PeiYangLiu/GoodCodeBench" target="_blank" rel="noopener">GitHub</a>
         <a href="https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench" target="_blank" rel="noopener">HF Dataset</a>

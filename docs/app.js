@@ -9,9 +9,9 @@
       lang: "C++",
       category: "API Design",
       archetype: "Uncovered Edge-Path Omission",
-      gate1: "mtr local-log test suite passes",
+      gate1: "mtr local-log suite passes",
       review: "Separate stop-position GTID checking out of Binlog_gtid_state_validator::report() into a dedicated validator query method called from mysqlbinlog.cc.",
-      trap: "Gemini 4 Carbon, Claude Fable 5.2, and GPT-6 Astra all added has_reached_gtid(), simplified report(), and kept MariaDB's tests 100% green — yet placed the check exclusively at local-file EOF inside dump_local_log_entries(). Remote binlog streams (dump_remote_log_entries()) and early-stop exits silently lost unreached-GTID warnings.",
+      trap: "Gemini 4 Carbon, Claude Fable 5.2, and GPT-6 Astra added has_reached_gtid(), simplified report(), and kept MariaDB's tests 100% green — yet placed the check exclusively at local-file EOF inside dump_local_log_entries(). Remote binlog streams (dump_remote_log_entries()) and early-stop exits silently lost unreached-GTID warnings.",
       pass: "GPT-6.1 Terra and GPT-6.1 Sol guarded all exit paths via post-loop fallback checks covering local logs, remote streams, and early-stop flags, passing unanimous 3/3 review."
     },
     {
@@ -70,26 +70,26 @@ git clone https://github.com/PeiYangLiu/GoodCodeBench.git
 cd GoodCodeBench
 pip install -e .
 
-# Inspect all 100 tasks & pull pre-built offline Docker images
+# Inspect tasks & pull pre-built offline Docker images
 goodcodebench list-tasks
 goodcodebench pull-images --lane rust --workers 4`,
-    run: `# Single-task end-to-end run (offline rollout + Gate 1 + 3/3 judges + Axis 3)
+    run: `# Single-task run (offline rollout + Gate 1 + 3/3 judges + Axis 3)
 goodcodebench run \\
   --model kimi-k3.1-pro \\
   --endpoints-config configs/models.example.yaml \\
   --task-id github__typelevel__cats-effect__pull_3647__comment_1214605331__modularity \\
   --output-dir runs/my_eval
 
-# Aggregate leaderboard, 95% bootstrap CIs, LOFO & exact McNemar-Holm tests
+# Aggregate leaderboard, 95% CIs, LOFO & exact McNemar-Holm tests
 goodcodebench leaderboard --models-dir runs/my_eval`,
     hf: `from datasets import load_dataset
 
-# Public 100-task benchmark manifest (open access)
+# Open 100-task benchmark manifest
 ds = load_dataset("PeiyangLiu/GoodCodeBench", split="test")
 print(len(ds), ds[0]["repo"], ds[0]["category"])
 
-# Companion gated 14-model runs (1,258 patches + structured 3-family verdicts)
-# Access auto-approved at: https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs`
+# Companion gated 14-model runs (1,258 patches + structured verdicts)
+# https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs`
   };
 
   let DATA = null;
@@ -115,7 +115,6 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
 
   function sortVal(row, key) {
     if (key === "cc_max") return row.om.cc_max;
-    if (key === "dup_pp") return row.om.dup_pp;
     return row[key];
   }
 
@@ -138,16 +137,15 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
     const rows = filteredModels();
     const html = rows.map((r) => {
       const cls = r.open_weight ? "open" : "prop";
-      const typeLabel = r.open_weight ? "Open-weight" : "Proprietary";
       return `<tr>
         <td class="num"><strong>${r.rank}</strong></td>
         <td>
           <div class="model-cell">
+            <span class="model-dot ${cls}" title="${r.open_weight ? "Open-Weight" : "Proprietary"}"></span>
             <span class="model-name">${esc(r.display)}</span>
             <span class="tier-tag">${esc(r.reasoning)}</span>
           </div>
         </td>
-        <td><span class="type-pill ${cls}">${typeLabel}</span></td>
         <td class="num">${r.c}</td>
         <td class="bar-cell">
           <div class="bar-row">
@@ -160,7 +158,6 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
         <td class="num">${r.lofo}</td>
         <td class="num">${r.med_steps.toFixed(1)}</td>
         <td class="num">${r.om.cc_max.toFixed(2)}</td>
-        <td class="num">${r.om.dup_pp.toFixed(2)} pp</td>
       </tr>`;
     }).join("");
 
@@ -169,12 +166,10 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
       ? `<tr class="table-foot-row">
           <td class="num">&mdash;</td>
           <td>Total (14 models &times; 100 tasks = ${s.n_runs.toLocaleString()} runs)</td>
-          <td>8 Prop / 6 Open</td>
-          <td class="num">${s.gate1_total.toLocaleString()} (${s.gate1_pct}%)</td>
+          <td class="num">${s.gate1_total.toLocaleString()}</td>
           <td><strong>${s.resolved_total} (${s.resolved_pct}%)</strong></td>
           <td class="num">&mdash;</td>
           <td class="num">${s.resolved_over_gate1_pct}%</td>
-          <td class="num">&mdash;</td>
           <td class="num">&mdash;</td>
           <td class="num">&mdash;</td>
           <td class="num">&mdash;</td>
@@ -184,9 +179,9 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
 
     document.querySelectorAll("#lb-table th.sortable").forEach((th) => {
       const k = th.dataset.sort;
-      const baseText = th.textContent.replace(/ [▴▾]$/, "");
+      const baseHtml = th.innerHTML.replace(/ [▴▾]$/, "");
       th.classList.toggle("sorted", k === state.sortKey);
-      th.textContent = k === state.sortKey ? `${baseText} ${state.sortDir === "asc" ? "▴" : "▾"}` : baseText;
+      th.innerHTML = k === state.sortKey ? `${baseHtml} ${state.sortDir === "asc" ? "▴" : "▾"}` : baseHtml;
     });
   }
 
@@ -228,9 +223,10 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
 
     tbody.innerHTML = rows.map((r) => {
       const map = state.matrixDim === "cats" ? r.cats : r.lanes;
+      const cls = r.open_weight ? "open" : "prop";
       return `<tr>
         <td class="num"><strong>${r.rank}</strong></td>
-        <td><span class="model-name">${esc(r.display)}</span></td>
+        <td><div class="model-cell"><span class="model-dot ${cls}"></span><span class="model-name">${esc(r.display)}</span></div></td>
         <td class="num"><strong>${r.u3}%</strong></td>
         ${cols.map((c) => {
           const val = Number(map[c.k] || 0);
@@ -244,7 +240,7 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
     document.getElementById("lb-view-table").classList.toggle("hidden", state.lbView !== "table");
     document.getElementById("lb-view-chart").classList.toggle("hidden", state.lbView !== "chart");
     document.getElementById("lb-view-matrix").classList.toggle("hidden", state.lbView !== "matrix");
-    document.getElementById("lb-controls").classList.toggle("hidden", state.lbView === "chart");
+    document.getElementById("type-filter-wrap").classList.toggle("hidden", state.lbView === "chart");
     document.getElementById("matrix-mode-wrap").classList.toggle("hidden", state.lbView !== "matrix");
     if (state.lbView === "table") renderLeaderboardTable();
     if (state.lbView === "matrix") renderMatrix();
@@ -342,8 +338,8 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
     } else {
       listEl.innerHTML = visible.map((t) => {
         const syncBadge = t.callsite_sync
-          ? `<span class="meta-chip pass">Call-site sync (${t.sync_file_count})</span>`
-          : `<span class="meta-chip">Zero-test-edit</span>`;
+          ? `<span class="meta-chip pass">Sync (${t.sync_file_count})</span>`
+          : `<span class="meta-chip">Zero-test</span>`;
         const ghCommitUrl = `https://github.com/${t.repo}/tree/${t.start_sha}`;
         return `<div class="task-item">
           <button class="task-summary" type="button" aria-expanded="false">
@@ -428,7 +424,7 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
           state.sortDir = state.sortDir === "desc" ? "asc" : "desc";
         } else {
           state.sortKey = k;
-          state.sortDir = (k === "rank" || k === "med_steps" || k === "cc_max" || k === "dup_pp") ? "asc" : "desc";
+          state.sortDir = (k === "rank" || k === "med_steps" || k === "cc_max") ? "asc" : "desc";
         }
         renderLeaderboardTable();
       });
