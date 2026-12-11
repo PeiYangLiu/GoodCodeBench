@@ -16,6 +16,7 @@
   <a href="https://arxiv.org/abs/2612.07307"><img src="https://img.shields.io/badge/arXiv-2612.07307-B31B1B?logo=arxiv&logoColor=white" alt="arXiv 2612.07307" /></a>
   <a href="https://github.com/PeiYangLiu/GoodCodeBench/actions/workflows/ci.yml"><img src="https://github.com/PeiYangLiu/GoodCodeBench/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench"><img src="https://img.shields.io/badge/Hugging%20Face-Dataset%20%26%20Code-FFD21E?logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
+  <a href="https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs"><img src="https://img.shields.io/badge/HF%20Runs-1%2C258%20Gated%20Patches-F59E0B?logo=huggingface&logoColor=white" alt="Gated Runs & Patches" /></a>
   <a href="https://hub.docker.com/r/ttv56/goodcodebench"><img src="https://img.shields.io/badge/Docker%20Hub-100%20Offline%20Images-0F766E?logo=docker&logoColor=white" alt="Docker Hub" /></a>
   <a href="#benchmark-composition"><img src="https://img.shields.io/badge/Benchmark-100%20Tasks%20%C2%B7%2091%20Repos-1E3A5F" alt="100 Tasks, 91 Repos" /></a>
   <a href="#benchmark-composition"><img src="https://img.shields.io/badge/Coverage-13%20Languages%20%C2%B7%207%20Lanes-B45309" alt="13 Languages, 7 Lanes" /></a>
