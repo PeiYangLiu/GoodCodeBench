@@ -1,6 +1,23 @@
 (function () {
   "use strict";
 
+  const MODEL_ICONS = {
+    "claude-fable-5.2": "assets/icons/claude.png",
+    "gpt-6.1-terra": "assets/icons/openai.png",
+    "gpt-6-astra": "assets/icons/openai.png",
+    "gpt-6.1-sol": "assets/icons/openai.png",
+    "gpt-6-luna": "assets/icons/openai.png",
+    "grok-4.7": "assets/icons/grok.png",
+    "gemini-4-carbon": "assets/icons/gemini.png",
+    "gemini-3.8-flash": "assets/icons/gemini.png",
+    "kimi-k3.1-pro": "assets/icons/kimi.png",
+    "kimi-k3": "assets/icons/kimi.png",
+    "glm-5.3": "assets/icons/glm.png",
+    "deepseek-v4.1-flash-1017": "assets/icons/deepseek.png",
+    "qwen3.8-27b": "assets/icons/qwen.png",
+    "gemma-4-31b-it": "assets/icons/gemma.png"
+  };
+
   const CASES = [
     {
       id: "mariadb",
@@ -132,21 +149,37 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
     return rows;
   }
 
+  function rankBadgeHtml(rank) {
+    const cls = rank <= 3 ? ` r${rank}` : "";
+    return `<span class="rank-badge${cls}">${rank}</span>`;
+  }
+
+  function iconHtml(modelId, display, small) {
+    const src = MODEL_ICONS[modelId] || "";
+    if (!src) return "";
+    return `<span class="model-icon-wrap${small ? " sm" : ""}"><img class="model-icon" src="${src}" alt="${esc(display)} logo" loading="lazy" /></span>`;
+  }
+
   function renderLeaderboardTable() {
     const tbody = document.getElementById("lb-tbody");
     const rows = filteredModels();
     const html = rows.map((r) => {
       const cls = r.open_weight ? "open" : "prop";
-      return `<tr>
-        <td class="num"><strong>${r.rank}</strong></td>
+      const rowCls = r.rank === 1 ? ' class="row-leader"' : (r.model_id === "kimi-k3.1-pro" ? ' class="row-open-leader"' : "");
+      const openBadge = r.model_id === "kimi-k3.1-pro" ? `<span class="crown-tag open-top">Open #1</span>` : "";
+      return `<tr${rowCls}>
+        <td class="num">${rankBadgeHtml(r.rank)}</td>
         <td>
           <div class="model-cell">
-            <span class="model-dot ${cls}" title="${r.open_weight ? "Open-Weight" : "Proprietary"}"></span>
-            <span class="model-name">${esc(r.display)}</span>
-            <span class="tier-tag">${esc(r.reasoning)}</span>
+            ${iconHtml(r.model_id, r.display, false)}
+            <div class="model-info">
+              <span class="model-name">${esc(r.display)}</span>
+              <span class="tier-tag">${esc(r.reasoning)}</span>
+              ${openBadge}
+            </div>
           </div>
         </td>
-        <td class="num">${r.c}</td>
+        <td class="num muted-num">${r.c}</td>
         <td class="bar-cell">
           <div class="bar-row">
             <div class="bar-track"><div class="bar-fill ${cls}" style="width:${r.u3}%;"></div></div>
@@ -154,10 +187,10 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
           </div>
         </td>
         <td class="num ci-sub">[${r.ci95[0]}, ${r.ci95[1]}]</td>
-        <td class="num">${r.res_over_c.toFixed(1)}%</td>
-        <td class="num">${r.lofo}</td>
-        <td class="num">${r.med_steps.toFixed(1)}</td>
-        <td class="num">${r.om.cc_max.toFixed(2)}</td>
+        <td class="num muted-num">${r.res_over_c.toFixed(1)}%</td>
+        <td class="num muted-num">${r.lofo}</td>
+        <td class="num muted-num">${r.med_steps.toFixed(1)}</td>
+        <td class="num muted-num">${r.om.cc_max.toFixed(2)}</td>
       </tr>`;
     }).join("");
 
@@ -225,8 +258,8 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
       const map = state.matrixDim === "cats" ? r.cats : r.lanes;
       const cls = r.open_weight ? "open" : "prop";
       return `<tr>
-        <td class="num"><strong>${r.rank}</strong></td>
-        <td><div class="model-cell"><span class="model-dot ${cls}"></span><span class="model-name">${esc(r.display)}</span></div></td>
+        <td class="num">${rankBadgeHtml(r.rank)}</td>
+        <td><div class="model-cell">${iconHtml(r.model_id, r.display, true)}<span class="model-name">${esc(r.display)}</span></div></td>
         <td class="num"><strong>${r.u3}%</strong></td>
         ${cols.map((c) => {
           const val = Number(map[c.k] || 0);
