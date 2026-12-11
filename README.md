@@ -97,7 +97,7 @@ Measuring Pass-to-Pass maintainability at repository scale breaks three assumpti
 
 <br />
 
-Official **14-model** results on **GoodCodeBench** (`N = 100` tasks across 91 repositories, `1,400` runs; counts equal percentages; machine-readable tables in [`leaderboard/`](leaderboard/)). Every model runs in identical offline `mini-swe-agent` containers at its highest natively supported reasoning setting. A patch is **Resolved** only when it clears **Gate 1 (`C`)** (clean submission, non-empty in-scope diff, offline build & existing tests) and receives unanimous **3/3 approval** from all three judge families (`gpt-6-astra`, `claude-fable-5.2`, `gemini-4-carbon`). **LOFO** reports Leave-One-Family-Out agreement excluding any same-vendor judge.
+Official **14-model** results on **GoodCodeBench** (`N = 100` tasks across 91 repositories, `1,400` runs; counts equal percentages; machine-readable tables in [`leaderboard/`](leaderboard/); gated candidate patches and structured verdicts at [`PeiyangLiu/GoodCodeBench-Runs`](https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs)). Every model runs in identical offline `mini-swe-agent` containers at its highest natively supported reasoning setting. A patch is **Resolved** only when it clears **Gate 1 (`C`)** (clean submission, non-empty in-scope diff, offline build & existing tests) and receives unanimous **3/3 approval** from all three judge families (`gpt-6-astra`, `claude-fable-5.2`, `gemini-4-carbon`). **LOFO** reports Leave-One-Family-Out agreement excluding any same-vendor judge.
 
 | # | Model | Type | Gate 1 (`C`) | Resolved (`3/3`) | 95% CI | Res. / Gate 1 | LOFO |
 |---:|---|---|---:|---:|:---:|---:|---:|
@@ -280,6 +280,7 @@ python -m goodcodebench.objective_metrics --before before.cpp --after after.cpp 
 | `gemma-4-31b-it` | `chat_template_kwargs: {enable_thinking: true, clear_thinking: false, preserve_thinking: true}` | 65,536 | 262K |
 
 - **Reference-Blind Default vs. Reference-Guided Paper Protocol**: Solver containers never receive `/opt/oracle`, grading harnesses, or upstream follow-up patches, and Git remotes/post-review history are stripped. To prevent benchmark contamination, upstream human follow-up patches are excluded from this public repository: `goodcodebench run` performs **reference-blind** 3/3 judging by default (passing reviewed before/after source, candidate diff, and Gate 1 test status), and accepts host-only `<task_id>.patch` files via `--reference-patches-dir` for reference-guided grading.
+- **Gated Candidate Patches & Structured Verdicts**: To support independent grader and failure-mode research while blocking anonymous pretraining crawlers and honoring upstream repository licenses, all 1,269 Gate-1 runs (`1,258` redistributable candidate patches across 99/100 tasks + structured 3-family verdicts under `judge_protocol="reference_guided"` without free-text rationales, plus full per-repo `start_sha` license attribution) are hosted in the auto-gated dataset [`PeiyangLiu/GoodCodeBench-Runs`](https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs).
 
 <details>
 <summary><strong>Repository Structure</strong></summary>
