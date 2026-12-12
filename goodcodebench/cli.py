@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from .tasks import load_tasks
+from .tasks import IMAGE_REGISTRIES, load_tasks, resolve_task_image, with_registry
 
 
 def _load_endpoints(config_path: str | None) -> dict:
@@ -25,7 +25,7 @@ def cmd_list_tasks(args: argparse.Namespace) -> int:
         if (not args.lane or t.lane == args.lane) and (not args.category or t.category == args.category)
     ]
     for t in selected:
-        print(f"{t.id}\t{t.lane}\t{t.category}\t{t.inferred_language}\t{t.docker_image}")
+        print(f"{t.id}\t{t.lane}\t{t.category}\t{t.inferred_language}\t{resolve_task_image(t, args.registry)}")
     print(f"Total selected tasks: {len(selected)}", flush=True)
     return 0
 
@@ -35,7 +35,7 @@ def cmd_pull_images(args: argparse.Namespace) -> int:
     ids = [args.task_id] if args.task_id else [t.id for t in tasks.values() if (not args.lane or t.lane == args.lane)]
 
     def _pull_one(tid: str) -> str:
-        img = tasks[tid].docker_image
+        img = resolve_task_image(tasks[tid], args.registry)
         subprocess.run(["docker", "pull", img], check=True)
         return img
 
@@ -57,7 +57,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     out_root = Path(args.output_dir) / "models" / args.model
 
     def _process(tid: str) -> tuple[str, dict]:
-        task = tasks[tid]
+        task = with_registry(tasks[tid], args.registry)
         t_out = out_root / tid
         if not args.grade_only:
             run_solver_rollout(
@@ -121,11 +121,13 @@ def main(argv: list[str] | None = None) -> int:
     p_ls = sub.add_parser("list-tasks", help="List benchmark tasks")
     p_ls.add_argument("--lane", default=None)
     p_ls.add_argument("--category", default=None)
+    p_ls.add_argument("--registry", choices=sorted(IMAGE_REGISTRIES), default="hf", help="Container registry (default: hf -> cr.hf.co/peiyangliu/goodcodebench)")
     p_ls.set_defaults(func=cmd_list_tasks)
 
-    p_pull = sub.add_parser("pull-images", help="Pull offline task images from Docker Hub (ttv56/goodcodebench)")
+    p_pull = sub.add_parser("pull-images", help="Pull offline task images from HF Container Registry (default) or Docker Hub")
     p_pull.add_argument("--task-id", default=None)
     p_pull.add_argument("--lane", default=None)
+    p_pull.add_argument("--registry", choices=sorted(IMAGE_REGISTRIES), default="hf", help="Container registry (hf: cr.hf.co/peiyangliu/goodcodebench, dockerhub: ttv56/goodcodebench)")
     p_pull.add_argument("--workers", type=int, default=4)
     p_pull.set_defaults(func=cmd_pull_images)
 
@@ -137,6 +139,7 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--endpoints-config", default=None, help="YAML file with model & judge endpoints")
     p_run.add_argument("--task-id", default=None, help="Single task ID (omit to run full benchmark)")
     p_run.add_argument("--lane", default=None, help="Filter by container execution lane")
+    p_run.add_argument("--registry", choices=sorted(IMAGE_REGISTRIES), default="hf", help="Container registry (hf: cr.hf.co/peiyangliu/goodcodebench, dockerhub: ttv56/goodcodebench)")
     p_run.add_argument("--output-dir", default="runs/default", help="Output campaign directory")
     p_run.add_argument("--step-limit", type=int, default=200)
     p_run.add_argument("--workers", type=int, default=4)

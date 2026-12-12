@@ -91,9 +91,10 @@ pip install -e .
 
 # Inspect tasks & pull pre-built offline Docker images
 goodcodebench list-tasks
+# Pulls from Hugging Face Container Registry (`cr.hf.co/peiyangliu/goodcodebench`) by default
 goodcodebench pull-images --lane rust --workers 4
-# Or pull directly via Hugging Face Container Registry (identical SHA-256 digests):
-docker pull cr.hf.co/peiyangliu/goodcodebench:github__typelevel__cats-effect__pull_3647__comment_1214605331__modularity`,
+# Or use the Docker Hub mirror (`ttv56/goodcodebench`) with identical SHA-256 digests:
+goodcodebench pull-images --lane rust --registry dockerhub`,
     run: `# Single-task run (offline rollout + Gate 1 + 3/3 judges + Axis 3)
 goodcodebench run \\
   --model kimi-k3.1-pro \\

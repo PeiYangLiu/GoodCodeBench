@@ -4,7 +4,7 @@ import re
 import unittest
 
 from goodcodebench import judges
-from goodcodebench.tasks import DATA_DIR, REPO_ROOT, build_solver_prompt, load_scope_ids, load_tasks
+from goodcodebench.tasks import DATA_DIR, REPO_ROOT, build_solver_prompt, load_scope_ids, load_tasks, resolve_task_image, with_registry
 
 
 class TestTasksAndCleanliness(unittest.TestCase):
@@ -158,6 +158,17 @@ class TestTasksAndCleanliness(unittest.TestCase):
             m = secret_re.search(txt)
             if m is not None:
                 self.fail(f"Potential secret or internal reference {m.group(0)!r} found in {p.relative_to(REPO_ROOT)}")
+
+    def test_dual_container_registry_resolution_preserves_digest(self):
+        tasks = load_tasks()
+        t = next(iter(tasks.values()))
+        dh_sha = t.docker_digest.split("@", 1)[1]
+        hf_task = with_registry(t, "hf")
+        dh_task = with_registry(t, "dockerhub")
+        self.assertEqual(resolve_task_image(t, "hf"), f"cr.hf.co/peiyangliu/goodcodebench:{t.id}")
+        self.assertEqual(resolve_task_image(t, "dockerhub"), f"ttv56/goodcodebench:{t.id}")
+        self.assertEqual(hf_task.docker_digest, f"cr.hf.co/peiyangliu/goodcodebench@{dh_sha}")
+        self.assertEqual(dh_task.docker_digest, f"ttv56/goodcodebench@{dh_sha}")
 
 
 if __name__ == "__main__":

@@ -16,13 +16,9 @@
   <a href="https://arxiv.org/abs/2612.07307"><img src="https://img.shields.io/badge/arXiv-2612.07307-B31B1B?logo=arxiv&logoColor=white" alt="arXiv 2612.07307" /></a>
   <a href="https://peiyangliu.github.io/GoodCodeBench/"><img src="https://img.shields.io/badge/Project%20Page-Live%20Leaderboard-0F766E?logo=githubpages&logoColor=white" alt="Project Page" /></a>
   <a href="https://github.com/PeiYangLiu/GoodCodeBench/actions/workflows/ci.yml"><img src="https://github.com/PeiYangLiu/GoodCodeBench/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench"><img src="https://img.shields.io/badge/Hugging%20Face-Dataset%20%26%20Code-FFD21E?logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
-  <a href="https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs"><img src="https://img.shields.io/badge/HF%20Runs-1%2C447%20Gated%20Patches-F59E0B?logo=huggingface&logoColor=white" alt="Gated Runs & Patches" /></a>
-  <a href="https://huggingface.co/containers/PeiyangLiu/goodcodebench"><img src="https://img.shields.io/badge/HF%20Containers-100%20Offline%20Images-0F766E?logo=huggingface&logoColor=white" alt="HF Container Registry" /></a>
-  <a href="https://hub.docker.com/r/ttv56/goodcodebench"><img src="https://img.shields.io/badge/Docker%20Hub-100%20Mirror%20Images-2496ED?logo=docker&logoColor=white" alt="Docker Hub" /></a>
-  <a href="#benchmark-composition"><img src="https://img.shields.io/badge/Benchmark-100%20Tasks%20%C2%B7%2091%20Repos-1E3A5F" alt="100 Tasks, 91 Repos" /></a>
-  <a href="#benchmark-composition"><img src="https://img.shields.io/badge/Coverage-13%20Languages%20%C2%B7%207%20Lanes-B45309" alt="13 Languages, 7 Lanes" /></a>
-  <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+" /></a>
+  <a href="https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench"><img src="https://img.shields.io/badge/HF%20Dataset-100%20Tasks-FFD21E?logo=huggingface&logoColor=black" alt="HF Dataset" /></a>
+  <a href="https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs"><img src="https://img.shields.io/badge/HF%20Runs-1%2C447%20Gated%20Patches-F59E0B?logo=huggingface&logoColor=white" alt="Gated Runs" /></a>
+  <a href="https://huggingface.co/containers/PeiyangLiu/goodcodebench"><img src="https://img.shields.io/badge/HF%20Containers-100%20Offline%20Images-1E3A5F?logo=docker&logoColor=white" alt="HF Containers" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-334155" alt="MIT License" /></a>
 </p>
 
@@ -38,6 +34,19 @@
 </p>
 
 </div>
+
+---
+
+## Resource Hub
+
+GoodCodeBench is organized into four complementary public resources (code & issues live on **GitHub**; datasets, gated candidate runs, and offline container images live on **Hugging Face**):
+
+| Resource | Location | Contents & Access |
+|---|---|---|
+| **Code, CLI & Project Page** | [GitHub `PeiYangLiu/GoodCodeBench`](https://github.com/PeiYangLiu/GoodCodeBench) · [Project Page](https://peiyangliu.github.io/GoodCodeBench/) | Evaluation harness (`goodcodebench`), static analyzer, tests, interactive 16-model leaderboard & 100-task explorer (MIT). |
+| **Benchmark Dataset & Leaderboard** | [HF `PeiyangLiu/GoodCodeBench`](https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench) | Public 100-task Parquet / JSONL (`load_dataset`), 16-model leaderboard tables, and Axis 3 run-level telemetry (MIT). |
+| **Gated Candidate Runs & Patches** | [HF `PeiyangLiu/GoodCodeBench-Runs`](https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs) | Auto-gated `1,460` Gate-1 runs (`1,447` redistributable patches + structured 3-family verdicts, no free-text rationales; upstream `start_sha` licenses). |
+| **100 Offline Docker Images** | [HF `cr.hf.co/peiyangliu/goodcodebench`](https://huggingface.co/containers/PeiyangLiu/goodcodebench) · [Docker Hub mirror](https://hub.docker.com/r/ttv56/goodcodebench) | 100 self-contained `network=none` environments with identical pinned SHA-256 digests (`95.4 GB` deduplicated on HF; anonymous pull). |
 
 ---
 
@@ -223,12 +232,12 @@ All 100 self-contained images are hosted publicly with identical SHA-256 digests
 # List all 100 tasks (optionally filter by --lane or --category)
 goodcodebench list-tasks
 
-# Pull a single task image or an entire execution lane
+# Pull from Hugging Face Container Registry by default (`--registry hf`, anonymous, no Docker Hub rate limits)
 goodcodebench pull-images --task-id github__typelevel__cats-effect__pull_3647__comment_1214605331__modularity
 goodcodebench pull-images --lane rust --workers 4
 
-# Or pull directly from Hugging Face Container Registry (anonymous, no Docker Hub rate limits)
-docker pull cr.hf.co/peiyangliu/goodcodebench:github__typelevel__cats-effect__pull_3647__comment_1214605331__modularity
+# Or switch to the Docker Hub mirror (`ttv56/goodcodebench`) with identical SHA-256 digests
+goodcodebench pull-images --lane rust --registry dockerhub
 ```
 
 ### 3. Run Rollouts & Three-Stage Grading

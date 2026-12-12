@@ -1,13 +1,18 @@
 """Benchmark task loading, Docker Hub image resolution, and solver prompt builder."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import json
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
+
+IMAGE_REGISTRIES: dict[str, str] = {
+    "hf": "cr.hf.co/peiyangliu/goodcodebench",
+    "dockerhub": "ttv56/goodcodebench",
+}
 
 
 @dataclass(frozen=True)
@@ -27,6 +32,28 @@ class BenchmarkTask:
     enrichment: dict[str, Any]
     comment_year: int | None = None
     apply_oracle_repairs: bool = False
+
+
+
+def resolve_task_image(task: BenchmarkTask, registry: str = "hf") -> str:
+    """Return the task's container image tag for the chosen registry (`hf` or `dockerhub`)."""
+    repo = IMAGE_REGISTRIES.get(registry)
+    if repo is None:
+        raise ValueError(f"Unknown registry {registry!r}; expected one of {sorted(IMAGE_REGISTRIES)}")
+    tag = task.docker_image.split(":", 1)[1] if ":" in task.docker_image else task.id
+    return f"{repo}:{tag}"
+
+
+def with_registry(task: BenchmarkTask, registry: str = "hf") -> BenchmarkTask:
+    """Return a copy of `task` pointing to the selected container registry (preserving SHA-256 digest)."""
+    repo = IMAGE_REGISTRIES.get(registry)
+    if repo is None:
+        raise ValueError(f"Unknown registry {registry!r}; expected one of {sorted(IMAGE_REGISTRIES)}")
+    img = resolve_task_image(task, registry=registry)
+    dig = task.docker_digest
+    if "@" in dig:
+        dig = f"{repo}@{dig.split('@', 1)[1]}"
+    return replace(task, docker_image=img, docker_digest=dig)
 
 
 def load_scope_ids(data_dir: Path = DATA_DIR) -> list[str]:
