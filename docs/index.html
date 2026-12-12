@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GoodCodeBench — Evaluating Repository-Level Maintainability Agents from Real Code Reviews</title>
-  <meta name="description" content="GoodCodeBench evaluates coding agents on 100 executable Pass-to-Pass maintainability PR review tasks across 91 GitHub repositories, 13 languages, and 14 models (1,400 runs)." />
+  <meta name="description" content="GoodCodeBench evaluates coding agents on 100 executable Pass-to-Pass maintainability PR review tasks across 91 GitHub repositories, 13 languages, and 16 models (1,600 runs)." />
   <link rel="icon" type="image/png" href="assets/logo_mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -72,7 +72,7 @@
               <i data-lucide="database"></i><span>HF Dataset</span>
             </a>
             <a class="btn" href="https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs" target="_blank" rel="noopener">
-              <i data-lucide="lock"></i><span>Gated Runs (1,258 Patches)</span>
+              <i data-lucide="lock"></i><span>Gated Runs (1,447 Patches)</span>
             </a>
             <a class="btn" href="https://hub.docker.com/r/ttv56/goodcodebench" target="_blank" rel="noopener">
               <i data-lucide="box"></i><span>100 Docker Images</span>
@@ -82,17 +82,17 @@
 
         <div class="stat-strip" aria-label="Headline benchmark findings">
           <div class="stat-cell">
-            <div class="stat-num">90.6%<span class="stat-frac">(1,269 / 1,400)</span></div>
+            <div class="stat-num">91.3%<span class="stat-frac">(1,460 / 1,600)</span></div>
             <div class="stat-label">Keep Existing Tests Green (Gate 1)</div>
-            <div class="stat-note">11 of 14 models clear Gate 1 on 93&ndash;98 tasks</div>
+            <div class="stat-note">13 of 16 models clear Gate 1 on 93&ndash;98 tasks</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-num trap">51.9%<span class="stat-frac">(658 / 1,269)</span></div>
+            <div class="stat-num trap">47.6%<span class="stat-frac">(695 / 1,460)</span></div>
             <div class="stat-label">Fall Into the Green-Test Trap</div>
             <div class="stat-note">Over half of green builds still fail maintainability review</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-num resolved">43.6%<span class="stat-frac">(611 / 1,400)</span></div>
+            <div class="stat-num resolved">47.8%<span class="stat-frac">(765 / 1,600)</span></div>
             <div class="stat-label">Unanimously Resolved (3/3 Judges)</div>
             <div class="stat-note">Models with &gt;95% green builds drop as low as 26%</div>
           </div>
@@ -104,7 +104,7 @@
     <section id="leaderboard" class="band band-alt">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">14-Model Official Leaderboard (1,400 Offline Runs)</h2>
+          <h2 class="section-title">16-Model Official Leaderboard (1,600 Offline Runs)</h2>
           <p class="section-desc">
             Evaluated in identical offline <code>mini-swe-agent</code> containers at each model's highest native reasoning tier. A patch is <strong>Resolved</strong> only when it clears Gate 1 (<code>C</code>) and wins unanimous <strong>3/3 approval</strong> across OpenAI (<code>gpt-6-astra</code>), Anthropic (<code>claude-fable-5.2</code>), and Google (<code>gemini-4-carbon</code>).
           </p>
@@ -123,8 +123,8 @@
             </div>
           </div>
           <div id="type-filter-wrap" class="segmented" role="group" aria-label="Model type filter">
-            <button class="seg-btn active" data-type-filter="all">All (14)</button>
-            <button class="seg-btn" data-type-filter="prop">Proprietary (8)</button>
+            <button class="seg-btn active" data-type-filter="all">All (16)</button>
+            <button class="seg-btn" data-type-filter="prop">Proprietary (10)</button>
             <button class="seg-btn" data-type-filter="open">Open-Weight (6)</button>
           </div>
         </div>
@@ -164,10 +164,10 @@
         <!-- View 2: Paper Chart -->
         <div id="lb-view-chart" class="figure-block hidden" style="margin-top:0;">
           <div class="figure-frame">
-            <img src="assets/leaderboard.png" alt="GoodCodeBench 14-Model Leaderboard" />
+            <img src="assets/leaderboard.png" alt="GoodCodeBench 16-Model Leaderboard" />
           </div>
           <p class="figure-caption">
-            Official 14-model resolution rates (8 proprietary in coral, 6 open-weight in teal) evaluated at each model's highest natively supported reasoning setting.
+            Official 16-model resolution rates (10 proprietary in coral, 6 open-weight in teal) evaluated at each model's highest natively supported reasoning setting.
           </p>
         </div>
 
@@ -205,10 +205,10 @@
 
         <div class="figure-block">
           <div class="figure-frame">
-            <img src="assets/failure_anatomy.png" alt="Defect breakdown and static maintainability deltas across 1,231 green builds" />
+            <img src="assets/failure_anatomy.png" alt="Defect breakdown and static maintainability deltas across 1,414 green builds" />
           </div>
           <p class="figure-caption">
-            <strong>Figure 2.</strong> Defect rates across all 658 Green-Test Traps (left) and paired static complexity/clone reductions across the 1,231 green builds with measurable target-file functions (right; Resolved <code>n=585</code> vs. Traps <code>n=646</code>, all Mann-Whitney <em>p</em> &le; 0.018 one-sided, <em>p</em> &le; 0.037 two-sided).
+            <strong>Figure 2.</strong> Defect rates across all 695 Green-Test Traps (left) and paired static complexity/clone reductions across the 1,414 green builds with measurable target-file functions (right; Resolved <code>n=732</code> vs. Traps <code>n=682</code>, all Mann-Whitney <em>p</em> &le; 0.003 one-sided, <em>p</em> &le; 0.006 two-sided).
           </p>
         </div>
       </div>
@@ -236,20 +236,20 @@
             <div class="stage-kicker">GATE 2 &middot; 3-FAMILY PANEL (J)</div>
             <h3>Unanimous Cross-Family Audit</h3>
             <p>
-              Every Gate-1 green build (<code>1,269</code> patches) is independently audited by <strong>GPT-6 Astra</strong>, <strong>Claude Fable 5.2</strong>, and <strong>Gemini 4 Carbon</strong> using anonymized diffs, downstream callers, and a grader-only human reference commit to check completeness while allowing valid alternative designs. Blocks all 10 lone self-approvals.
+              Every Gate-1 green build (<code>1,460</code> patches) is independently audited by <strong>GPT-6 Astra</strong>, <strong>Claude Fable 5.2</strong>, and <strong>Gemini 4 Carbon</strong> using anonymized diffs, downstream callers, and a grader-only human reference commit to check completeness while allowing valid alternative designs. Blocks all 10 lone self-approvals.
             </p>
           </div>
           <div class="stage-col stage-3">
             <div class="stage-kicker">AXIS 3 &middot; STATIC TELEMETRY (O)</div>
             <h3>Complexity &amp; Clone Reduction</h3>
             <p>
-              Runs deterministic Lizard and Pygments analysis on each task's reviewed target file across the <code>1,231</code> green builds with measurable functions (97 tasks; 3 declaration-only files excluded) to measure paired shifts in &Delta;CC<sub>max</sub>, &Delta;CC<sub>mean</sub>, &Delta;NLOC<sub>max</sub>, and Type-1 token clones.
+              Runs deterministic Lizard and Pygments analysis on each task's reviewed target file across the <code>1,414</code> green builds with measurable functions (97 tasks; 3 declaration-only files excluded) to measure paired shifts in &Delta;CC<sub>max</sub>, &Delta;CC<sub>mean</sub>, &Delta;NLOC<sub>max</sub>, and Type-1 token clones.
             </p>
           </div>
         </div>
 
         <div class="partition-wrap">
-          <h3 class="partition-title">Three-Family Voting Partition Across All 1,269 Gate-1 Green Builds</h3>
+          <h3 class="partition-title">Three-Family Voting Partition Across All 1,460 Gate-1 Green Builds</h3>
           <div class="stacked-bar" id="partition-bar" aria-label="Judge voting partition"></div>
           <div class="partition-legend" id="partition-legend"></div>
         </div>
