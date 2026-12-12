@@ -18,7 +18,8 @@
   <a href="https://github.com/PeiYangLiu/GoodCodeBench/actions/workflows/ci.yml"><img src="https://github.com/PeiYangLiu/GoodCodeBench/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench"><img src="https://img.shields.io/badge/Hugging%20Face-Dataset%20%26%20Code-FFD21E?logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
   <a href="https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs"><img src="https://img.shields.io/badge/HF%20Runs-1%2C447%20Gated%20Patches-F59E0B?logo=huggingface&logoColor=white" alt="Gated Runs & Patches" /></a>
-  <a href="https://hub.docker.com/r/ttv56/goodcodebench"><img src="https://img.shields.io/badge/Docker%20Hub-100%20Offline%20Images-0F766E?logo=docker&logoColor=white" alt="Docker Hub" /></a>
+  <a href="https://huggingface.co/containers/PeiyangLiu/goodcodebench"><img src="https://img.shields.io/badge/HF%20Containers-100%20Offline%20Images-0F766E?logo=huggingface&logoColor=white" alt="HF Container Registry" /></a>
+  <a href="https://hub.docker.com/r/ttv56/goodcodebench"><img src="https://img.shields.io/badge/Docker%20Hub-100%20Mirror%20Images-2496ED?logo=docker&logoColor=white" alt="Docker Hub" /></a>
   <a href="#benchmark-composition"><img src="https://img.shields.io/badge/Benchmark-100%20Tasks%20%C2%B7%2091%20Repos-1E3A5F" alt="100 Tasks, 91 Repos" /></a>
   <a href="#benchmark-composition"><img src="https://img.shields.io/badge/Coverage-13%20Languages%20%C2%B7%207%20Lanes-B45309" alt="13 Languages, 7 Lanes" /></a>
   <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+" /></a>
@@ -216,7 +217,7 @@ cp .env.example .env
 
 ### 2. Inspect Tasks & Pull Pre-Built Offline Images
 
-All 100 self-contained images are hosted publicly at [`ttv56/goodcodebench:<task_id>`](https://hub.docker.com/r/ttv56/goodcodebench):
+All 100 self-contained images are hosted publicly with identical SHA-256 digests on both **Hugging Face Container Registry** ([`cr.hf.co/peiyangliu/goodcodebench:<task_id>`](https://huggingface.co/containers/PeiyangLiu/goodcodebench), recommended to avoid Docker Hub anonymous pull rate limits) and **Docker Hub** ([`ttv56/goodcodebench:<task_id>`](https://hub.docker.com/r/ttv56/goodcodebench)):
 
 ```bash
 # List all 100 tasks (optionally filter by --lane or --category)
@@ -225,6 +226,9 @@ goodcodebench list-tasks
 # Pull a single task image or an entire execution lane
 goodcodebench pull-images --task-id github__typelevel__cats-effect__pull_3647__comment_1214605331__modularity
 goodcodebench pull-images --lane rust --workers 4
+
+# Or pull directly from Hugging Face Container Registry (anonymous, no Docker Hub rate limits)
+docker pull cr.hf.co/peiyangliu/goodcodebench:github__typelevel__cats-effect__pull_3647__comment_1214605331__modularity
 ```
 
 ### 3. Run Rollouts & Three-Stage Grading
@@ -267,7 +271,7 @@ python -m goodcodebench.objective_metrics --before before.cpp --after after.cpp 
 
 ## Reproducibility & Anti-Leakage
 
-- **Pinned Offline Docker Images**: All 100 environments — with compilers, package caches, and container-local services — are pre-built at [`ttv56/goodcodebench`](https://hub.docker.com/r/ttv56/goodcodebench) with pinned SHA-256 digests in [`data/dockerhub-images.json`](data/dockerhub-images.json). No local `docker build` is required.
+- **Pinned Offline Docker Images**: All 100 environments — with compilers, package caches, and container-local services — are pre-built and mirrored with identical pinned SHA-256 digests at [`cr.hf.co/peiyangliu/goodcodebench`](https://huggingface.co/containers/PeiyangLiu/goodcodebench) and [`ttv56/goodcodebench`](https://hub.docker.com/r/ttv56/goodcodebench) (digests in [`data/dockerhub-images.json`](data/dockerhub-images.json)). No local `docker build` is required.
 - **Highest Model-Supported Reasoning & Output Budgets**: Different providers expose different native reasoning tiers (for example, Gemini 4 Carbon and Gemini 3.8 Flash top out at `high` and do not expose a `max` tier, Grok-4.7 tops out at `xhigh`, and several open-weight models enable thinking natively or via `chat_template_kwargs` rather than `reasoning_effort`). Every candidate rollout and judge call runs at its **highest natively supported reasoning/thinking setting** and full context/output limits (configured automatically in [`goodcodebench/judges.py`](goodcodebench/judges.py) and customizable via [`configs/models.example.yaml`](configs/models.example.yaml)):
 
 | Model(s) | Highest Native Reasoning / Thinking Setting | Max Output Tokens | Context Window |
