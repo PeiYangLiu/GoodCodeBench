@@ -20,6 +20,11 @@ endpoints:
     max_tokens: 64000
 
   # Example additional proprietary & open-weight candidate models
+  gpt-6.3-astra:
+    base_url: "https://api.openai.com/v1"
+    api_model: "gpt-6.3-astra"
+    reasoning_effort: "max"       # OpenAI GPT-6.3* highest native tier
+    max_tokens: 128000
   gpt-6.2-astra:
     base_url: "https://api.openai.com/v1"
     api_model: "gpt-6.2-astra"

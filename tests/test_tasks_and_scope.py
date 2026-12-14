@@ -109,6 +109,7 @@ class TestTasksAndCleanliness(unittest.TestCase):
         self.assertEqual(judges.DEFAULT_JUDGES, ("gpt-6-astra", "claude-fable-5.2", "gemini-4-carbon"))
         self.assertEqual(judges.default_max_reasoning_effort("claude-fable-5.2"), "max")
         self.assertEqual(judges.default_max_reasoning_effort("gpt-6-astra"), "max")
+        self.assertEqual(judges.default_max_reasoning_effort("gpt-6.3-astra"), "max")
         self.assertEqual(judges.default_max_reasoning_effort("gpt-6.2-astra"), "max")
         self.assertEqual(judges.default_max_reasoning_effort("gpt-6.2-sol"), "max")
         self.assertEqual(judges.default_max_output_tokens("gpt-6.2-astra"), 128000)

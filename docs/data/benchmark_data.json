@@ -4,31 +4,31 @@
     "n_repos": 91,
     "n_languages": 13,
     "n_lanes": 7,
-    "n_models": 16,
-    "n_runs": 1600,
-    "gate1_total": 1460,
-    "gate1_pct": 91.3,
-    "resolved_total": 765,
-    "resolved_pct": 47.8,
-    "resolved_over_gate1_pct": 52.4,
-    "traps_total": 695,
-    "traps_over_gate1_pct": 47.6,
-    "mcnemar_sig_pairs": 73,
-    "mcnemar_total_pairs": 120,
-    "axis3_n": 1414,
-    "axis3_resolved_n": 732,
-    "axis3_trap_n": 682,
+    "n_models": 17,
+    "n_runs": 1700,
+    "gate1_total": 1554,
+    "gate1_pct": 91.4,
+    "resolved_total": 832,
+    "resolved_pct": 48.9,
+    "resolved_over_gate1_pct": 53.5,
+    "traps_total": 722,
+    "traps_over_gate1_pct": 46.5,
+    "mcnemar_sig_pairs": 80,
+    "mcnemar_total_pairs": 136,
+    "axis3_n": 1504,
+    "axis3_resolved_n": 796,
+    "axis3_trap_n": 708,
     "judge_partition": {
-      "resolved_3of3": 765,
-      "astra_only_veto": 285,
-      "other_single_veto": 60,
-      "lone_approval": 116,
-      "unanimous_reject": 234
+      "resolved_3of3": 832,
+      "astra_only_veto": 305,
+      "other_single_veto": 61,
+      "lone_approval": 120,
+      "unanimous_reject": 236
     },
     "judge_rates": {
-      "astra": 57.5,
-      "fable": 76.2,
-      "gemini": 78.7
+      "astra": 58.4,
+      "fable": 77.3,
+      "gemini": 79.7
     }
   },
   "leaderboard": [
@@ -328,6 +328,55 @@
     },
     {
       "rank": 7,
+      "model_id": "gpt-6.3-astra",
+      "display": "GPT-6.3 Astra",
+      "open_weight": false,
+      "reasoning": "max",
+      "c": 94,
+      "u3": 67,
+      "ci95": [
+        58,
+        76
+      ],
+      "res_over_c": 71.3,
+      "lofo": 87,
+      "abort": 0,
+      "scope_fail": 1,
+      "test_fail": 5,
+      "med_steps": 33.0,
+      "ge2_files_pct": 78.7,
+      "judge_pass": {
+        "astra": 69,
+        "fable": 89,
+        "gemini": 89
+      },
+      "om": {
+        "n": 90,
+        "cc_max": -1.48,
+        "cc_mean": -0.317,
+        "nloc_max": -8.69,
+        "dup_pp": -1.8
+      },
+      "lanes": {
+        "native": 68.0,
+        "rust": 60.0,
+        "jvm": 89.5,
+        "csharp": 54.5,
+        "gopy": 45.5,
+        "tsjs": 71.4,
+        "scripted": 71.4
+      },
+      "cats": {
+        "modularity": 63.6,
+        "api_design": 48.0,
+        "duplication": 80.0,
+        "complexity": 77.8,
+        "testability": 100.0,
+        "readability": 100.0
+      }
+    },
+    {
+      "rank": 8,
       "model_id": "grok-4.7",
       "display": "Grok-4.7",
       "open_weight": false,
@@ -376,7 +425,7 @@
       }
     },
     {
-      "rank": 8,
+      "rank": 9,
       "model_id": "gemini-4-carbon",
       "display": "Gemini 4 Carbon",
       "open_weight": false,
@@ -425,7 +474,7 @@
       }
     },
     {
-      "rank": 9,
+      "rank": 10,
       "model_id": "kimi-k3.1-pro",
       "display": "Kimi-K3.1-Pro",
       "open_weight": true,
@@ -474,7 +523,7 @@
       }
     },
     {
-      "rank": 10,
+      "rank": 11,
       "model_id": "gpt-6-luna",
       "display": "GPT-6 Luna",
       "open_weight": false,
@@ -523,7 +572,7 @@
       }
     },
     {
-      "rank": 11,
+      "rank": 12,
       "model_id": "kimi-k3",
       "display": "Kimi-K3",
       "open_weight": true,
@@ -572,7 +621,7 @@
       }
     },
     {
-      "rank": 12,
+      "rank": 13,
       "model_id": "glm-5.3",
       "display": "GLM-5.3",
       "open_weight": true,
@@ -621,7 +670,7 @@
       }
     },
     {
-      "rank": 13,
+      "rank": 14,
       "model_id": "deepseek-v4.1-flash-1017",
       "display": "DeepSeek-V4.1-Flash-1017",
       "open_weight": true,
@@ -670,7 +719,7 @@
       }
     },
     {
-      "rank": 14,
+      "rank": 15,
       "model_id": "gemini-3.8-flash",
       "display": "Gemini 3.8 Flash",
       "open_weight": false,
@@ -719,7 +768,7 @@
       }
     },
     {
-      "rank": 15,
+      "rank": 16,
       "model_id": "qwen3.8-27b",
       "display": "Qwen3.8-27B",
       "open_weight": true,
@@ -768,7 +817,7 @@
       }
     },
     {
-      "rank": 16,
+      "rank": 17,
       "model_id": "gemma-4-31b-it",
       "display": "Gemma-4-31B-IT",
       "open_weight": true,
