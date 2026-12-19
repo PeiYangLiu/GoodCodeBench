@@ -162,7 +162,7 @@ def default_max_reasoning_effort(model_name: str) -> str | None:
     - Qwen3* / Gemma-4*: `None` (native thinking enabled via `chat_template_kwargs`)
     """
     low = (model_name or "").lower()
-    if low.startswith(("gpt-6", "claude-opus-5", "claude-fable-5", "deepseek-v4", "kimi-", "glm-5", "fw-glm-5", "fw-kimi-", "qwen4-", "qwen3.8-2.4t")):
+    if low.startswith(("gpt-6", "claude-opus-5", "claude-fable-5", "deepseek-v4", "kimi-", "glm-5", "qwen4-", "qwen3.8-2.4t")):
         return "max"
     if low.startswith("grok-4"):
         return "xhigh"
