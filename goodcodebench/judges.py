@@ -162,7 +162,7 @@ def default_max_reasoning_effort(model_name: str) -> str | None:
     - Qwen3* / Gemma-4*: `None` (native thinking enabled via `chat_template_kwargs`)
     """
     low = (model_name or "").lower()
-    if low.startswith(("gpt-6", "claude-opus-5", "claude-fable-5", "deepseek-v4", "kimi-", "glm-5", "fw-glm-5", "fw-kimi-")):
+    if low.startswith(("gpt-6", "claude-opus-5", "claude-fable-5", "deepseek-v4", "kimi-", "glm-5", "fw-glm-5", "fw-kimi-", "qwen4-", "qwen3.8-2.4t")):
         return "max"
     if low.startswith("grok-4"):
         return "xhigh"
@@ -183,7 +183,9 @@ def default_thinking_extra_body(model_name: str) -> dict[str, Any] | None:
 
 def default_max_output_tokens(model_name: str) -> int:
     low = (model_name or "").lower()
-    if low.startswith(("gpt-6", "grok-4", "claude-opus-5", "claude-fable-5", "kimi-k3.1")):
+    if low.startswith(("qwen4-max", "qwen3.8-2.4t", "glm-5.4")):
+        return 131072
+    if low.startswith(("gpt-6", "grok-4", "claude-opus-5", "claude-fable-5", "kimi-k3.1", "deepseek-v4.1-flash-1214")):
         return 128000
     if low.startswith("gemini-4-carbon"):
         return 64000

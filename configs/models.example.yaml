@@ -40,6 +40,26 @@ endpoints:
     api_model: "grok-4.7"
     reasoning_effort: "xhigh"     # Highest tier supported by Grok-4.7 (no "max" tier)
     max_tokens: 128000
+  qwen4-max:
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    api_model: "qwen4-max"
+    reasoning_effort: "max"
+    max_tokens: 131072
+  qwen3.8-2.4t-a95b:
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    api_model: "qwen3.8-2.4t-a95b"
+    reasoning_effort: "max"
+    max_tokens: 131072
+  deepseek-v4.1-flash-1214:
+    base_url: "https://api.deepseek.com/v1"
+    api_model: "deepseek-v4.1-flash-1214"
+    reasoning_effort: "max"
+    max_tokens: 128000
+  glm-5.4:
+    base_url: "https://open.bigmodel.cn/api/paas/v4"
+    api_model: "glm-5.4"
+    reasoning_effort: "max"
+    max_tokens: 131072
   deepseek-v4.1-flash-1017:
     base_url: "https://api.deepseek.com/v1"
     api_model: "deepseek-v4.1-flash-1017"

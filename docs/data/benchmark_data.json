@@ -4,31 +4,31 @@
     "n_repos": 91,
     "n_languages": 13,
     "n_lanes": 7,
-    "n_models": 17,
-    "n_runs": 1700,
-    "gate1_total": 1554,
-    "gate1_pct": 91.4,
-    "resolved_total": 832,
-    "resolved_pct": 48.9,
-    "resolved_over_gate1_pct": 53.5,
-    "traps_total": 722,
-    "traps_over_gate1_pct": 46.5,
-    "mcnemar_sig_pairs": 80,
-    "mcnemar_total_pairs": 136,
-    "axis3_n": 1504,
-    "axis3_resolved_n": 796,
-    "axis3_trap_n": 708,
+    "n_models": 21,
+    "n_runs": 2100,
+    "gate1_total": 1927,
+    "gate1_pct": 91.8,
+    "resolved_total": 983,
+    "resolved_pct": 46.8,
+    "resolved_over_gate1_pct": 51.0,
+    "traps_total": 944,
+    "traps_over_gate1_pct": 49.0,
+    "mcnemar_sig_pairs": 113,
+    "mcnemar_total_pairs": 210,
+    "axis3_n": 1865,
+    "axis3_resolved_n": 941,
+    "axis3_trap_n": 924,
     "judge_partition": {
-      "resolved_3of3": 832,
-      "astra_only_veto": 305,
-      "other_single_veto": 61,
-      "lone_approval": 120,
-      "unanimous_reject": 236
+      "resolved_3of3": 983,
+      "astra_only_veto": 394,
+      "other_single_veto": 75,
+      "lone_approval": 173,
+      "unanimous_reject": 302
     },
     "judge_rates": {
-      "astra": 58.4,
-      "fable": 77.3,
-      "gemini": 79.7
+      "astra": 55.8,
+      "fable": 76.4,
+      "gemini": 78.4
     }
   },
   "leaderboard": [
@@ -475,6 +475,55 @@
     },
     {
       "rank": 10,
+      "model_id": "qwen4-max",
+      "display": "Qwen4-Max",
+      "open_weight": false,
+      "reasoning": "max",
+      "c": 99,
+      "u3": 46,
+      "ci95": [
+        36,
+        56
+      ],
+      "res_over_c": 46.5,
+      "lofo": 46,
+      "abort": 0,
+      "scope_fail": 0,
+      "test_fail": 1,
+      "med_steps": 63.0,
+      "ge2_files_pct": 77.8,
+      "judge_pass": {
+        "astra": 51,
+        "fable": 76,
+        "gemini": 77
+      },
+      "om": {
+        "n": 96,
+        "cc_max": -0.99,
+        "cc_mean": -0.217,
+        "nloc_max": -7.89,
+        "dup_pp": -1.57
+      },
+      "lanes": {
+        "native": 56.0,
+        "rust": 45.0,
+        "jvm": 36.8,
+        "csharp": 36.4,
+        "gopy": 9.1,
+        "tsjs": 85.7,
+        "scripted": 71.4
+      },
+      "cats": {
+        "modularity": 42.4,
+        "api_design": 28.0,
+        "duplication": 70.0,
+        "complexity": 55.6,
+        "testability": 33.3,
+        "readability": 0.0
+      }
+    },
+    {
+      "rank": 11,
       "model_id": "kimi-k3.1-pro",
       "display": "Kimi-K3.1-Pro",
       "open_weight": true,
@@ -523,7 +572,7 @@
       }
     },
     {
-      "rank": 11,
+      "rank": 12,
       "model_id": "gpt-6-luna",
       "display": "GPT-6 Luna",
       "open_weight": false,
@@ -572,7 +621,56 @@
       }
     },
     {
-      "rank": 12,
+      "rank": 13,
+      "model_id": "qwen3.8-2.4t-a95b",
+      "display": "Qwen3.8-2.4T-A95B",
+      "open_weight": true,
+      "reasoning": "max",
+      "c": 92,
+      "u3": 38,
+      "ci95": [
+        29,
+        48
+      ],
+      "res_over_c": 41.3,
+      "lofo": 38,
+      "abort": 0,
+      "scope_fail": 7,
+      "test_fail": 1,
+      "med_steps": 80.0,
+      "ge2_files_pct": 81.5,
+      "judge_pass": {
+        "astra": 40,
+        "fable": 71,
+        "gemini": 65
+      },
+      "om": {
+        "n": 89,
+        "cc_max": -1.66,
+        "cc_mean": -0.369,
+        "nloc_max": -11.6,
+        "dup_pp": -1.53
+      },
+      "lanes": {
+        "native": 52.0,
+        "rust": 40.0,
+        "jvm": 31.6,
+        "csharp": 27.3,
+        "gopy": 27.3,
+        "tsjs": 14.3,
+        "scripted": 57.1
+      },
+      "cats": {
+        "modularity": 36.4,
+        "api_design": 36.0,
+        "duplication": 45.0,
+        "complexity": 44.4,
+        "testability": 0.0,
+        "readability": 0.0
+      }
+    },
+    {
+      "rank": 14,
       "model_id": "kimi-k3",
       "display": "Kimi-K3",
       "open_weight": true,
@@ -621,7 +719,105 @@
       }
     },
     {
-      "rank": 13,
+      "rank": 15,
+      "model_id": "deepseek-v4.1-flash-1214",
+      "display": "DeepSeek-V4.1-Flash-1214",
+      "open_weight": true,
+      "reasoning": "max",
+      "c": 95,
+      "u3": 34,
+      "ci95": [
+        25,
+        43
+      ],
+      "res_over_c": 35.8,
+      "lofo": 34,
+      "abort": 0,
+      "scope_fail": 3,
+      "test_fail": 2,
+      "med_steps": 60.0,
+      "ge2_files_pct": 77.9,
+      "judge_pass": {
+        "astra": 41,
+        "fable": 59,
+        "gemini": 71
+      },
+      "om": {
+        "n": 92,
+        "cc_max": -1.17,
+        "cc_mean": -0.197,
+        "nloc_max": -8.02,
+        "dup_pp": -1.78
+      },
+      "lanes": {
+        "native": 48.0,
+        "rust": 30.0,
+        "jvm": 26.3,
+        "csharp": 36.4,
+        "gopy": 0.0,
+        "tsjs": 42.9,
+        "scripted": 57.1
+      },
+      "cats": {
+        "modularity": 36.4,
+        "api_design": 20.0,
+        "duplication": 40.0,
+        "complexity": 50.0,
+        "testability": 0.0,
+        "readability": 0.0
+      }
+    },
+    {
+      "rank": 16,
+      "model_id": "glm-5.4",
+      "display": "GLM-5.4",
+      "open_weight": false,
+      "reasoning": "max",
+      "c": 87,
+      "u3": 33,
+      "ci95": [
+        24,
+        42
+      ],
+      "res_over_c": 37.9,
+      "lofo": 33,
+      "abort": 0,
+      "scope_fail": 9,
+      "test_fail": 4,
+      "med_steps": 58.0,
+      "ge2_files_pct": 81.6,
+      "judge_pass": {
+        "astra": 36,
+        "fable": 65,
+        "gemini": 60
+      },
+      "om": {
+        "n": 84,
+        "cc_max": -1.37,
+        "cc_mean": -0.329,
+        "nloc_max": -9.31,
+        "dup_pp": -1.55
+      },
+      "lanes": {
+        "native": 36.0,
+        "rust": 35.0,
+        "jvm": 26.3,
+        "csharp": 45.5,
+        "gopy": 9.1,
+        "tsjs": 42.9,
+        "scripted": 42.9
+      },
+      "cats": {
+        "modularity": 30.3,
+        "api_design": 20.0,
+        "duplication": 45.0,
+        "complexity": 44.4,
+        "testability": 0.0,
+        "readability": 100.0
+      }
+    },
+    {
+      "rank": 17,
       "model_id": "glm-5.3",
       "display": "GLM-5.3",
       "open_weight": true,
@@ -670,7 +866,7 @@
       }
     },
     {
-      "rank": 14,
+      "rank": 18,
       "model_id": "deepseek-v4.1-flash-1017",
       "display": "DeepSeek-V4.1-Flash-1017",
       "open_weight": true,
@@ -719,7 +915,7 @@
       }
     },
     {
-      "rank": 15,
+      "rank": 19,
       "model_id": "gemini-3.8-flash",
       "display": "Gemini 3.8 Flash",
       "open_weight": false,
@@ -768,7 +964,7 @@
       }
     },
     {
-      "rank": 16,
+      "rank": 20,
       "model_id": "qwen3.8-27b",
       "display": "Qwen3.8-27B",
       "open_weight": true,
@@ -817,7 +1013,7 @@
       }
     },
     {
-      "rank": 17,
+      "rank": 21,
       "model_id": "gemma-4-31b-it",
       "display": "Gemma-4-31B-IT",
       "open_weight": true,
@@ -893,7 +1089,7 @@
       "callsite_sync": false,
       "sync_file_count": 0,
       "docker_image": "ttv56/goodcodebench:github__AvaloniaUI__Avalonia__pull_21875__comment_3958471230__architecture",
-      "instruction": "All calls to this method may read until the start of the text again, causing performance problems, i.e. the overall complexity of the `SequenceBreakEnumerator` is `O(n²)`.\n\nFor example, a sequence constituted only of spaces exhibit the problem immediately.\nWith the following code:\n\n```\nconst int length = 10000;\n\nConsole.WriteLine($\"Length: {length}\");\n\nvar standard = new StringBuilder(length);\nfor (var i = 0; i < length / 2; ++i)\n    standard.Append(\"A \");\nTime(standard.ToString(), \"WarmUp\", false);\n\nTime(new string('A', length - 1) + '.', \"DotAtEnd\");\nTime(new string(' ', length), \"Spaces\");\nTime(\"A\" + new string(')', length - 1), \"Parenthesis\");\n\nstatic void Time(string text, string name, bool output = true)\n{\n    var timestamp = Stopwatch.GetTimestamp();\n\n    var e = new SentenceBreakEnumerator(text.AsSpan());\n    var breakCount = 0;\n    while (e.MoveNext(out _))\n        ++breakCount;\n\n    var elapsed = Stopwatch.GetElapsedTime(timestamp);\n\n    if (output)\n        Console.WriteLine($\"{name} took {elapsed.TotalMilliseconds:F0} ms ({breakCount} breaks)\");\n}\n```\n\nGives: \n\n> Length: 10000\n> DotAtEnd took 0 ms (1 breaks)\n> Spaces took 629 ms (1 breaks)\n> Parenthesis took 954 ms (1 breaks)\n\nBumping the length to 20000:\n\n> Length: 20000\n> DotAtEnd took 1 ms (1 breaks)\n> Spaces took 1878 ms (1 breaks)\n> Parenthesis took 3549 ms (1 breaks)\n\nThe performance isn't adequate. The enumerator should maintain an internal state of the significant break characters encountered while reading forward and never read backward."
+      "instruction": "All calls to this method may read until the start of the text again, causing performance problems, i.e. the overall complexity of the `SequenceBreakEnumerator` is `O(n\u00b2)`.\n\nFor example, a sequence constituted only of spaces exhibit the problem immediately.\nWith the following code:\n\n```\nconst int length = 10000;\n\nConsole.WriteLine($\"Length: {length}\");\n\nvar standard = new StringBuilder(length);\nfor (var i = 0; i < length / 2; ++i)\n    standard.Append(\"A \");\nTime(standard.ToString(), \"WarmUp\", false);\n\nTime(new string('A', length - 1) + '.', \"DotAtEnd\");\nTime(new string(' ', length), \"Spaces\");\nTime(\"A\" + new string(')', length - 1), \"Parenthesis\");\n\nstatic void Time(string text, string name, bool output = true)\n{\n    var timestamp = Stopwatch.GetTimestamp();\n\n    var e = new SentenceBreakEnumerator(text.AsSpan());\n    var breakCount = 0;\n    while (e.MoveNext(out _))\n        ++breakCount;\n\n    var elapsed = Stopwatch.GetElapsedTime(timestamp);\n\n    if (output)\n        Console.WriteLine($\"{name} took {elapsed.TotalMilliseconds:F0} ms ({breakCount} breaks)\");\n}\n```\n\nGives: \n\n> Length: 10000\n> DotAtEnd took 0 ms (1 breaks)\n> Spaces took 629 ms (1 breaks)\n> Parenthesis took 954 ms (1 breaks)\n\nBumping the length to 20000:\n\n> Length: 20000\n> DotAtEnd took 1 ms (1 breaks)\n> Spaces took 1878 ms (1 breaks)\n> Parenthesis took 3549 ms (1 breaks)\n\nThe performance isn't adequate. The enumerator should maintain an internal state of the significant break characters encountered while reading forward and never read backward."
     },
     {
       "id": "github__AvaloniaUI__Avalonia__pull_22774__comment_4554162964__architecture",
@@ -1089,7 +1285,7 @@
       "callsite_sync": false,
       "sync_file_count": 0,
       "docker_image": "ttv56/goodcodebench:github__PrivateBin__PrivateBin__pull_1014__comment_1018461878__modularity",
-      "instruction": "Is that an inline function, uff? Can we at least give that a name and make it a non-anonymous function? It seems some filename splitting? That could be a helper and also, does it assume a file extension always consists of 4 characters? (If so, that is obviously wrong, we have `.doc` and `.docx` e.g. Also I **hope** PHP has some library or so for doing that…) So actionable again: * Split that into own file/class/helper even. It's basic FS functionality. Clean-code wise. * Maybe we can find a better library that does this task for us? * A short search also showed a better way using `explode` (looks better for me without knowing the details here) https://stackoverflow.com/a/37856144/5008962 * We can then add a proper parametrized test only for that small unit of splitting file names…"
+      "instruction": "Is that an inline function, uff? Can we at least give that a name and make it a non-anonymous function? It seems some filename splitting? That could be a helper and also, does it assume a file extension always consists of 4 characters? (If so, that is obviously wrong, we have `.doc` and `.docx` e.g. Also I **hope** PHP has some library or so for doing that\u2026) So actionable again: * Split that into own file/class/helper even. It's basic FS functionality. Clean-code wise. * Maybe we can find a better library that does this task for us? * A short search also showed a better way using `explode` (looks better for me without knowing the details here) https://stackoverflow.com/a/37856144/5008962 * We can then add a proper parametrized test only for that small unit of splitting file names\u2026"
     },
     {
       "id": "github__Reservoir-In-Processor__rip-sim__pull_53__comment_1359506025__duplication",
@@ -1159,7 +1355,7 @@
       "callsite_sync": false,
       "sync_file_count": 0,
       "docker_image": "ttv56/goodcodebench:github__apache__arrow-rs__pull_6637__comment_1961509233__api_design",
-      "instruction": "I agree with @tustvold and @etseidl here -- using `#cfg(...)` to change function signatures seems uncommon (I haven't run across it before in Rust) and I don't think there are any precedents in this crate either` I think a more standard API would be to make a structure that has fields which could be controlled. Given there is now more state / options needed to decode the footer we could put the details into the struct Or something 🤔"
+      "instruction": "I agree with @tustvold and @etseidl here -- using `#cfg(...)` to change function signatures seems uncommon (I haven't run across it before in Rust) and I don't think there are any precedents in this crate either` I think a more standard API would be to make a structure that has fields which could be controlled. Given there is now more state / options needed to decode the footer we could put the details into the struct Or something \ud83e\udd14"
     },
     {
       "id": "github__apache__datafusion__pull_7400__comment_1324946837__complexity",
@@ -1397,7 +1593,7 @@
       "callsite_sync": false,
       "sync_file_count": 0,
       "docker_image": "ttv56/goodcodebench:github__dotnet__msbuild__pull_13681__review_4244722252__architecture",
-      "instruction": "**[1] `src/Build/Instance/ProjectInstance.cs` (line 3379)**\nI would prefer to make this a separate helper method instead, if we would keep this code here.\n\n**[2] `src/Build/Instance/ProjectInstance.cs` (line 3400)**\nLet's make the constants for item and metadata names as well.\n\n**[3] `src/Build/Instance/ProjectInstance.cs` (file-level comment)**\nI'm not convinced this is the right place for the code. From the conversation with @rainersigwald, my understanding was that we'd place this in the evaluation stage: at the start of the items pass, after the property evaluation pass. This change runs after evaluation, during `ProjectInstance` construction, which means the synthesized items only appear on `ProjectInstance`, not on `Project`. I am not entirely sure how important this distinction is for your use case, but I can imagine there being cases (edge or otherwise) where it could make a difference.\n\n**Complete baseline diff context for [1]–[3]**\nThe hunk below shows the code under review in the starting checkout. Comment [3] applies to this file as a whole.\n```diff\n@@ -3376,6 +3376,42 @@\n \n             _importPathsIncludingDuplicates = importPathsIncludingDuplicates;\n             ImportPathsIncludingDuplicates = importPathsIncludingDuplicates.AsReadOnly();\n+\n+            // Optionally synthesize MSBuildImportedProject items from the import closure,\n+            // making the import tree available to targets and tasks as regular items.\n+            if (string.Equals(\n+                _properties?.GetProperty(Constants.MSBuildProvideImportedProjectsPropertyName)?.EvaluatedValue,\n+                \"true\",\n+                StringComparison.OrdinalIgnoreCase))\n+            {\n+                List<KeyValuePair<string, string>> metadata = null;\n+\n+                foreach (ResolvedImport import in importClosure)\n+                {\n+                    if (import.ImportingElement is null)\n+                    {\n+                        // Skip the outer project itself, which is not an import.\n+                        continue;\n+                    }\n+\n+                    metadata ??= [];\n+                    metadata.Clear();\n+\n+                    metadata.Add(new(\"ImportingProjectPath\", import.ImportingElement.ContainingProject.EscapedFullPath));\n+\n+                    if (import.SdkResult?.SdkReference?.Name is { } sdkName)\n+                    {\n+                        metadata.Add(new(\"Sdk\", sdkName));\n+                    }\n+\n+                    _items.Add(new ProjectItemInstance(\n+                        project: this,\n+                        itemType: \"MSBuildImportedProject\",\n+                        includeEscaped: import.ImportedProject.EscapedFullPath,\n+                        directMetadata: metadata,\n+                        definingFileEscaped: EscapingUtilities.Escape(FullPath)));\n+                }\n+            }\n         }\n \n         /// <summary>\n```"
+      "instruction": "**[1] `src/Build/Instance/ProjectInstance.cs` (line 3379)**\nI would prefer to make this a separate helper method instead, if we would keep this code here.\n\n**[2] `src/Build/Instance/ProjectInstance.cs` (line 3400)**\nLet's make the constants for item and metadata names as well.\n\n**[3] `src/Build/Instance/ProjectInstance.cs` (file-level comment)**\nI'm not convinced this is the right place for the code. From the conversation with @rainersigwald, my understanding was that we'd place this in the evaluation stage: at the start of the items pass, after the property evaluation pass. This change runs after evaluation, during `ProjectInstance` construction, which means the synthesized items only appear on `ProjectInstance`, not on `Project`. I am not entirely sure how important this distinction is for your use case, but I can imagine there being cases (edge or otherwise) where it could make a difference.\n\n**Complete baseline diff context for [1]\u2013[3]**\nThe hunk below shows the code under review in the starting checkout. Comment [3] applies to this file as a whole.\n```diff\n@@ -3376,6 +3376,42 @@\n \n             _importPathsIncludingDuplicates = importPathsIncludingDuplicates;\n             ImportPathsIncludingDuplicates = importPathsIncludingDuplicates.AsReadOnly();\n+\n+            // Optionally synthesize MSBuildImportedProject items from the import closure,\n+            // making the import tree available to targets and tasks as regular items.\n+            if (string.Equals(\n+                _properties?.GetProperty(Constants.MSBuildProvideImportedProjectsPropertyName)?.EvaluatedValue,\n+                \"true\",\n+                StringComparison.OrdinalIgnoreCase))\n+            {\n+                List<KeyValuePair<string, string>> metadata = null;\n+\n+                foreach (ResolvedImport import in importClosure)\n+                {\n+                    if (import.ImportingElement is null)\n+                    {\n+                        // Skip the outer project itself, which is not an import.\n+                        continue;\n+                    }\n+\n+                    metadata ??= [];\n+                    metadata.Clear();\n+\n+                    metadata.Add(new(\"ImportingProjectPath\", import.ImportingElement.ContainingProject.EscapedFullPath));\n+\n+                    if (import.SdkResult?.SdkReference?.Name is { } sdkName)\n+                    {\n+                        metadata.Add(new(\"Sdk\", sdkName));\n+                    }\n+\n+                    _items.Add(new ProjectItemInstance(\n+                        project: this,\n+                        itemType: \"MSBuildImportedProject\",\n+                        includeEscaped: import.ImportedProject.EscapedFullPath,\n+                        directMetadata: metadata,\n+                        definingFileEscaped: EscapingUtilities.Escape(FullPath)));\n+                }\n+            }\n         }\n \n         /// <summary>\n```"
     },
     {
       "id": "github__dotnet__yarp__pull_2293__comment_1396485094__api_design",
@@ -1845,7 +2041,7 @@
       "callsite_sync": true,
       "sync_file_count": 4,
       "docker_image": "ttv56/goodcodebench:github__mongodb__mongodb-atlas-cli__pull_1010__comment_819752977__testability",
-      "instruction": "definitely getting closer but here's my train of thought, if I see `printer := latestrelease.NewPrinter(w, config.ToolName, config.BinName())` that's fine, it's a printer, taking a couple of arguments but then I see `checker := latestrelease.NewChecker(version.Version, config.ToolName, printer)` questions come to mind, why does a \"checker\" need a printer? 👃 then I see `checker.CheckAvailable()` and you lost me there what does `CheckAvailable` do, how does it use a printer, you go and see it's an interface so who knows what it does and why it needs a printer for some reason Keep the boundaries between your functions small, `CheckAvailable` does too much, it checks the cached state, fetches from github, updates the cache state, then prints a message The problems of `CheckAvailable` are also how much internal knowledge it has on how to do some of those things, it directly calls a bunch of `NewSomething` inside `latestVersion` which makes the code harder to test and with a secret dependency on all those `NewSomething`, all of those dependencies should be injected, or refer to the original point, `CheckAvailable` does too much, reducing responsibilities will reduce the number of things you need to inject"
+      "instruction": "definitely getting closer but here's my train of thought, if I see `printer := latestrelease.NewPrinter(w, config.ToolName, config.BinName())` that's fine, it's a printer, taking a couple of arguments but then I see `checker := latestrelease.NewChecker(version.Version, config.ToolName, printer)` questions come to mind, why does a \"checker\" need a printer? \ud83d\udc43 then I see `checker.CheckAvailable()` and you lost me there what does `CheckAvailable` do, how does it use a printer, you go and see it's an interface so who knows what it does and why it needs a printer for some reason Keep the boundaries between your functions small, `CheckAvailable` does too much, it checks the cached state, fetches from github, updates the cache state, then prints a message The problems of `CheckAvailable` are also how much internal knowledge it has on how to do some of those things, it directly calls a bunch of `NewSomething` inside `latestVersion` which makes the code harder to test and with a secret dependency on all those `NewSomething`, all of those dependencies should be injected, or refer to the original point, `CheckAvailable` does too much, reducing responsibilities will reduce the number of things you need to inject"
     },
     {
       "id": "github__munich-quantum-toolkit__core__pull_752__comment_1880208272__complexity",
@@ -2041,7 +2237,7 @@
       "callsite_sync": false,
       "sync_file_count": 0,
       "docker_image": "ttv56/goodcodebench:github__rilldata__rill__pull_5656__comment_1787666582__api_design",
-      "instruction": "This again becomes the only place with a hard dependency on a real local file system in the `rillv1` package – any chance we could put this under an interface? I realize using `RepoStore.Get` won't do, but perhaps this could be solved by adding a buffered `GetReader(ctx, path) (io.Reader, error)` function to `RepoStore`?"
+      "instruction": "This again becomes the only place with a hard dependency on a real local file system in the `rillv1` package \u2013 any chance we could put this under an interface? I realize using `RepoStore.Get` won't do, but perhaps this could be solved by adding a buffered `GetReader(ctx, path) (io.Reader, error)` function to `RepoStore`?"
     },
     {
       "id": "github__scala-js__scala-js__pull_4652__comment_835745894__modularity",

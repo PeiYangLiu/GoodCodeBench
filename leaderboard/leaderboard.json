@@ -4,11 +4,11 @@
   "n_repos": 91,
   "n_languages": 13,
   "n_lanes": 7,
-  "n_models": 17,
-  "n_runs": 1700,
-  "gate1_total": 1554,
-  "resolved_3of3_total": 832,
-  "green_test_traps_total": 722,
+  "n_models": 21,
+  "n_runs": 2100,
+  "gate1_total": 1927,
+  "resolved_3of3_total": 983,
+  "green_test_traps_total": 944,
   "official_3family_judge_panel": [
     "gpt-6-astra",
     "claude-fable-5.2",
@@ -170,6 +170,23 @@
     },
     {
       "rank": 10,
+      "model_id": "qwen4-max",
+      "display_name": "Qwen4-Max",
+      "type": "Proprietary",
+      "reasoning_setting": "max",
+      "tasks": 100,
+      "gate1_passed": 99,
+      "resolved_3of3": 46,
+      "ci95_low": 36,
+      "ci95_high": 56,
+      "resolved_over_gate1_pct": 46.5,
+      "lofo_resolved": 46,
+      "gate1_abort": 0,
+      "gate1_scope_fail": 0,
+      "gate1_test_fail": 1
+    },
+    {
+      "rank": 11,
       "model_id": "kimi-k3.1-pro",
       "display_name": "Kimi-K3.1-Pro",
       "type": "Open-weight",
@@ -186,7 +203,7 @@
       "gate1_test_fail": 3
     },
     {
-      "rank": 11,
+      "rank": 12,
       "model_id": "gpt-6-luna",
       "display_name": "GPT-6 Luna",
       "type": "Proprietary",
@@ -203,7 +220,24 @@
       "gate1_test_fail": 2
     },
     {
-      "rank": 12,
+      "rank": 13,
+      "model_id": "qwen3.8-2.4t-a95b",
+      "display_name": "Qwen3.8-2.4T-A95B",
+      "type": "Open-weight",
+      "reasoning_setting": "max",
+      "tasks": 100,
+      "gate1_passed": 92,
+      "resolved_3of3": 38,
+      "ci95_low": 29,
+      "ci95_high": 48,
+      "resolved_over_gate1_pct": 41.3,
+      "lofo_resolved": 38,
+      "gate1_abort": 0,
+      "gate1_scope_fail": 7,
+      "gate1_test_fail": 1
+    },
+    {
+      "rank": 14,
       "model_id": "kimi-k3",
       "display_name": "Kimi-K3",
       "type": "Open-weight",
@@ -220,7 +254,41 @@
       "gate1_test_fail": 3
     },
     {
-      "rank": 13,
+      "rank": 15,
+      "model_id": "deepseek-v4.1-flash-1214",
+      "display_name": "DeepSeek-V4.1-Flash-1214",
+      "type": "Open-weight",
+      "reasoning_setting": "max",
+      "tasks": 100,
+      "gate1_passed": 95,
+      "resolved_3of3": 34,
+      "ci95_low": 25,
+      "ci95_high": 43,
+      "resolved_over_gate1_pct": 35.8,
+      "lofo_resolved": 34,
+      "gate1_abort": 0,
+      "gate1_scope_fail": 3,
+      "gate1_test_fail": 2
+    },
+    {
+      "rank": 16,
+      "model_id": "glm-5.4",
+      "display_name": "GLM-5.4",
+      "type": "Proprietary",
+      "reasoning_setting": "max",
+      "tasks": 100,
+      "gate1_passed": 87,
+      "resolved_3of3": 33,
+      "ci95_low": 24,
+      "ci95_high": 42,
+      "resolved_over_gate1_pct": 37.9,
+      "lofo_resolved": 33,
+      "gate1_abort": 0,
+      "gate1_scope_fail": 9,
+      "gate1_test_fail": 4
+    },
+    {
+      "rank": 17,
       "model_id": "glm-5.3",
       "display_name": "GLM-5.3",
       "type": "Open-weight",
@@ -237,7 +305,7 @@
       "gate1_test_fail": 4
     },
     {
-      "rank": 14,
+      "rank": 18,
       "model_id": "deepseek-v4.1-flash-1017",
       "display_name": "DeepSeek-V4.1-Flash-1017",
       "type": "Open-weight",
@@ -254,7 +322,7 @@
       "gate1_test_fail": 2
     },
     {
-      "rank": 15,
+      "rank": 19,
       "model_id": "gemini-3.8-flash",
       "display_name": "Gemini 3.8 Flash",
       "type": "Proprietary",
@@ -271,7 +339,7 @@
       "gate1_test_fail": 3
     },
     {
-      "rank": 16,
+      "rank": 20,
       "model_id": "qwen3.8-27b",
       "display_name": "Qwen3.8-27B",
       "type": "Open-weight",
@@ -288,7 +356,7 @@
       "gate1_test_fail": 2
     },
     {
-      "rank": 17,
+      "rank": 21,
       "model_id": "gemma-4-31b-it",
       "display_name": "Gemma-4-31B-IT",
       "type": "Open-weight",

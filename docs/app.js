@@ -16,6 +16,10 @@
     "kimi-k3.1-pro": "assets/icons/kimi.png",
     "kimi-k3": "assets/icons/kimi.png",
     "glm-5.3": "assets/icons/glm.png",
+    "qwen4-max": "assets/icons/qwen.png",
+    "qwen3.8-2.4t-a95b": "assets/icons/qwen.png",
+    "deepseek-v4.1-flash-1214": "assets/icons/deepseek.png",
+    "glm-5.4": "assets/icons/glm.png",
     "deepseek-v4.1-flash-1017": "assets/icons/deepseek.png",
     "qwen3.8-27b": "assets/icons/qwen.png",
     "gemma-4-31b-it": "assets/icons/gemma.png"
@@ -111,7 +115,7 @@ goodcodebench leaderboard --models-dir runs/my_eval`,
 ds = load_dataset("PeiyangLiu/GoodCodeBench", split="test")
 print(len(ds), ds[0]["repo"], ds[0]["category"])
 
-# Companion gated 17-model runs (1,540 patches + structured verdicts)
+# Companion gated 21-model runs (1,909 patches + structured verdicts)
 # https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs`
   };
 
@@ -204,7 +208,7 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
     const totalRow = state.typeFilter === "all"
       ? `<tr class="table-foot-row">
           <td class="num">&mdash;</td>
-          <td>Total (17 models &times; 100 tasks = ${s.n_runs.toLocaleString()} runs)</td>
+          <td>Total (21 models &times; 100 tasks = ${s.n_runs.toLocaleString()} runs)</td>
           <td class="num">${s.gate1_total.toLocaleString()}</td>
           <td><strong>${s.resolved_total} (${s.resolved_pct}%)</strong></td>
           <td class="num">&mdash;</td>
