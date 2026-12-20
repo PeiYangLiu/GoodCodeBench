@@ -164,7 +164,7 @@ def default_max_reasoning_effort(model_name: str) -> str | None:
     low = (model_name or "").lower()
     if low.startswith(("gpt-6", "claude-opus-5", "claude-fable-5", "deepseek-v4", "kimi-", "glm-5", "qwen4-", "qwen3.8-2.4t")):
         return "max"
-    if low.startswith("grok-4"):
+    if low.startswith(("grok-4", "gemini-4-neon")):
         return "xhigh"
     if low.startswith("gemini-"):
         return "high"
@@ -185,7 +185,7 @@ def default_max_output_tokens(model_name: str) -> int:
     low = (model_name or "").lower()
     if low.startswith(("qwen4-max", "qwen3.8-2.4t", "glm-5.4")):
         return 131072
-    if low.startswith(("gpt-6", "grok-4", "claude-opus-5", "claude-fable-5", "kimi-k3.1", "deepseek-v4.1-flash-1214")):
+    if low.startswith(("gpt-6", "grok-4", "gemini-4-neon", "claude-opus-5", "claude-fable-5", "kimi-k3.1", "deepseek-v4.1-flash-1214")):
         return 128000
     if low.startswith("gemini-4-carbon"):
         return 64000

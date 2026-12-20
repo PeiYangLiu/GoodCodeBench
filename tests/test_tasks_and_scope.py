@@ -116,6 +116,8 @@ class TestTasksAndCleanliness(unittest.TestCase):
         self.assertEqual(judges.default_max_reasoning_effort("glm-5.4"), "max")
         self.assertEqual(judges.default_max_output_tokens("qwen4-max"), 131072)
         self.assertEqual(judges.default_max_output_tokens("deepseek-v4.1-flash-1214"), 128000)
+        self.assertEqual(judges.default_max_reasoning_effort("gemini-4-neon"), "xhigh")
+        self.assertEqual(judges.default_max_output_tokens("gemini-4-neon"), 128000)
         self.assertEqual(judges.default_max_reasoning_effort("gpt-6.2-astra"), "max")
         self.assertEqual(judges.default_max_reasoning_effort("gpt-6.2-sol"), "max")
         self.assertEqual(judges.default_max_output_tokens("gpt-6.2-astra"), 128000)

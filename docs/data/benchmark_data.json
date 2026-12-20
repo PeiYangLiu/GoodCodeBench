@@ -4,31 +4,31 @@
     "n_repos": 91,
     "n_languages": 13,
     "n_lanes": 7,
-    "n_models": 21,
-    "n_runs": 2100,
-    "gate1_total": 1927,
-    "gate1_pct": 91.8,
-    "resolved_total": 983,
-    "resolved_pct": 46.8,
-    "resolved_over_gate1_pct": 51.0,
-    "traps_total": 944,
-    "traps_over_gate1_pct": 49.0,
-    "mcnemar_sig_pairs": 113,
-    "mcnemar_total_pairs": 210,
-    "axis3_n": 1865,
-    "axis3_resolved_n": 941,
-    "axis3_trap_n": 924,
+    "n_models": 22,
+    "n_runs": 2200,
+    "gate1_total": 2024,
+    "gate1_pct": 92.0,
+    "resolved_total": 1037,
+    "resolved_pct": 47.1,
+    "resolved_over_gate1_pct": 51.2,
+    "traps_total": 987,
+    "traps_over_gate1_pct": 48.8,
+    "mcnemar_sig_pairs": 116,
+    "mcnemar_total_pairs": 231,
+    "axis3_n": 1959,
+    "axis3_resolved_n": 993,
+    "axis3_trap_n": 966,
     "judge_partition": {
-      "resolved_3of3": 983,
-      "astra_only_veto": 394,
-      "other_single_veto": 75,
-      "lone_approval": 173,
-      "unanimous_reject": 302
+      "resolved_3of3": 1037,
+      "astra_only_veto": 430,
+      "other_single_veto": 76,
+      "lone_approval": 177,
+      "unanimous_reject": 304
     },
     "judge_rates": {
-      "astra": 55.8,
-      "fable": 76.4,
-      "gemini": 78.4
+      "astra": 55.9,
+      "fable": 77.3,
+      "gemini": 79.3
     }
   },
   "leaderboard": [
@@ -377,6 +377,55 @@
     },
     {
       "rank": 8,
+      "model_id": "gemini-4-neon",
+      "display": "Gemini 4 Neon",
+      "open_weight": false,
+      "reasoning": "xhigh",
+      "c": 97,
+      "u3": 54,
+      "ci95": [
+        44,
+        64
+      ],
+      "res_over_c": 55.7,
+      "lofo": 54,
+      "abort": 0,
+      "scope_fail": 1,
+      "test_fail": 2,
+      "med_steps": 60.0,
+      "ge2_files_pct": 83.5,
+      "judge_pass": {
+        "astra": 55,
+        "fable": 91,
+        "gemini": 94
+      },
+      "om": {
+        "n": 94,
+        "cc_max": -1.01,
+        "cc_mean": -0.226,
+        "nloc_max": -9.03,
+        "dup_pp": -1.69
+      },
+      "lanes": {
+        "native": 56.0,
+        "rust": 65.0,
+        "jvm": 52.6,
+        "csharp": 45.5,
+        "gopy": 45.5,
+        "tsjs": 42.9,
+        "scripted": 57.1
+      },
+      "cats": {
+        "modularity": 36.4,
+        "api_design": 52.0,
+        "duplication": 60.0,
+        "complexity": 72.2,
+        "testability": 100.0,
+        "readability": 100.0
+      }
+    },
+    {
+      "rank": 9,
       "model_id": "grok-4.7",
       "display": "Grok-4.7",
       "open_weight": false,
@@ -425,7 +474,7 @@
       }
     },
     {
-      "rank": 9,
+      "rank": 10,
       "model_id": "gemini-4-carbon",
       "display": "Gemini 4 Carbon",
       "open_weight": false,
@@ -474,7 +523,7 @@
       }
     },
     {
-      "rank": 10,
+      "rank": 11,
       "model_id": "qwen4-max",
       "display": "Qwen4-Max",
       "open_weight": false,
@@ -523,7 +572,7 @@
       }
     },
     {
-      "rank": 11,
+      "rank": 12,
       "model_id": "kimi-k3.1-pro",
       "display": "Kimi-K3.1-Pro",
       "open_weight": true,
@@ -572,7 +621,7 @@
       }
     },
     {
-      "rank": 12,
+      "rank": 13,
       "model_id": "gpt-6-luna",
       "display": "GPT-6 Luna",
       "open_weight": false,
@@ -621,7 +670,7 @@
       }
     },
     {
-      "rank": 13,
+      "rank": 14,
       "model_id": "qwen3.8-2.4t-a95b",
       "display": "Qwen3.8-2.4T-A95B",
       "open_weight": true,
@@ -670,7 +719,7 @@
       }
     },
     {
-      "rank": 14,
+      "rank": 15,
       "model_id": "kimi-k3",
       "display": "Kimi-K3",
       "open_weight": true,
@@ -719,7 +768,7 @@
       }
     },
     {
-      "rank": 15,
+      "rank": 16,
       "model_id": "deepseek-v4.1-flash-1214",
       "display": "DeepSeek-V4.1-Flash-1214",
       "open_weight": true,
@@ -768,7 +817,7 @@
       }
     },
     {
-      "rank": 16,
+      "rank": 17,
       "model_id": "glm-5.4",
       "display": "GLM-5.4",
       "open_weight": false,
@@ -817,7 +866,7 @@
       }
     },
     {
-      "rank": 17,
+      "rank": 18,
       "model_id": "glm-5.3",
       "display": "GLM-5.3",
       "open_weight": true,
@@ -866,7 +915,7 @@
       }
     },
     {
-      "rank": 18,
+      "rank": 19,
       "model_id": "deepseek-v4.1-flash-1017",
       "display": "DeepSeek-V4.1-Flash-1017",
       "open_weight": true,
@@ -915,7 +964,7 @@
       }
     },
     {
-      "rank": 19,
+      "rank": 20,
       "model_id": "gemini-3.8-flash",
       "display": "Gemini 3.8 Flash",
       "open_weight": false,
@@ -964,7 +1013,7 @@
       }
     },
     {
-      "rank": 20,
+      "rank": 21,
       "model_id": "qwen3.8-27b",
       "display": "Qwen3.8-27B",
       "open_weight": true,
@@ -1013,7 +1062,7 @@
       }
     },
     {
-      "rank": 21,
+      "rank": 22,
       "model_id": "gemma-4-31b-it",
       "display": "Gemma-4-31B-IT",
       "open_weight": true,

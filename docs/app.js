@@ -11,6 +11,7 @@
     "gpt-6.1-sol": "assets/icons/openai.png",
     "gpt-6-luna": "assets/icons/openai.png",
     "grok-4.7": "assets/icons/grok.png",
+    "gemini-4-neon": "assets/icons/gemini.png",
     "gemini-4-carbon": "assets/icons/gemini.png",
     "gemini-3.8-flash": "assets/icons/gemini.png",
     "kimi-k3.1-pro": "assets/icons/kimi.png",
@@ -115,7 +116,7 @@ goodcodebench leaderboard --models-dir runs/my_eval`,
 ds = load_dataset("PeiyangLiu/GoodCodeBench", split="test")
 print(len(ds), ds[0]["repo"], ds[0]["category"])
 
-# Companion gated 21-model runs (1,909 patches + structured verdicts)
+# Companion gated 22-model runs (2,005 patches + structured verdicts)
 # https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs`
   };
 
@@ -208,7 +209,7 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
     const totalRow = state.typeFilter === "all"
       ? `<tr class="table-foot-row">
           <td class="num">&mdash;</td>
-          <td>Total (21 models &times; 100 tasks = ${s.n_runs.toLocaleString()} runs)</td>
+          <td>Total (22 models &times; 100 tasks = ${s.n_runs.toLocaleString()} runs)</td>
           <td class="num">${s.gate1_total.toLocaleString()}</td>
           <td><strong>${s.resolved_total} (${s.resolved_pct}%)</strong></td>
           <td class="num">&mdash;</td>

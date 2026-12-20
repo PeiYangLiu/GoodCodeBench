@@ -35,6 +35,11 @@ endpoints:
     api_model: "gpt-6.2-sol"
     reasoning_effort: "max"
     max_tokens: 128000
+  gemini-4-neon:
+    base_url: "https://generativelanguage.googleapis.com/v1beta/openai"
+    api_model: "gemini-4-neon"
+    reasoning_effort: "xhigh"     # Highest tier supported by Gemini 4 Neon (no "max" tier)
+    max_tokens: 128000
   grok-4.7:
     base_url: "https://api.x.ai/v1"
     api_model: "grok-4.7"
