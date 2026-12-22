@@ -25,6 +25,17 @@
       "lone_approval": 187,
       "unanimous_reject": 308
     },
+    "judge_partition_details": {
+      "other_single_veto": {
+        "Fable": 49,
+        "Gemini": 29
+      },
+      "lone_approval": {
+        "Gemini": 92,
+        "Fable": 77,
+        "Astra": 18
+      }
+    },
     "judge_rates": {
       "astra": 56.3,
       "fable": 78.7,

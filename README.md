@@ -37,6 +37,8 @@
 
 ---
 
+**[December 21, 2026 results · arXiv v6](https://arxiv.org/abs/2612.07307v6)** — 24 models (16 proprietary and 8 open-weight) ran 100 tasks each. Of 2,400 runs, 2,195 passed Gate 1 and 1,139 earned all three approvals.
+
 ## Resource Hub
 
 GoodCodeBench is organized into four complementary public resources (code & issues live on **GitHub**; datasets, gated candidate runs, and offline container images live on **Hugging Face**):
@@ -63,7 +65,7 @@ In real software engineering, a green CI build is only the starting line. Empiri
 Consider pull request **`MariaDB#3600`** in MariaDB's C++ `mysqlbinlog` utility. On a branch whose test suite already passed, `Binlog_gtid_state_validator::report()` mixed audit reporting with checking whether a requested `stop-position` GTID was reached. A maintainer asked the author to decouple that check into a dedicated validator query method called from `mysqlbinlog.cc`.
 
 > **What happened inside our offline container:**
-> All three flagship judge models — **Claude Fable 5.2**, **GPT-6 Astra**, and **Gemini 4 Carbon** — added `has_reached_gtid()`, simplified `report()`, and kept MariaDB's entire test suite **100% green**. Yet all three placed the check exclusively at end-of-file inside `dump_local_log_entries()`. Because existing tests only exercised local log files, the build stayed green while **remote binlog streams (`dump_remote_log_entries()`) and early-stop exits silently lost unreached-GTID warnings**. Only `GPT-6.1 Terra` and `GPT-6.1 Sol` guarded all exit paths via post-loop fallback checks and passed review.
+> All three flagship judge models — **Claude Fable 5.2**, **GPT-6 Astra**, and **Gemini 4 Carbon** — added `has_reached_gtid()`, simplified `report()`, and passed **all four focused local-log checks**. Yet all three placed the check exclusively at end-of-file inside `dump_local_log_entries()`. Because existing tests only exercised local log files, the build stayed green while **remote binlog streams (`dump_remote_log_entries()`) and early-stop exits silently lost unreached-GTID warnings**. `GPT-6.1 Terra` and `GPT-6.1 Sol` guarded all exit paths via post-loop fallback checks and passed review.
 
 <div align="center">
   <img src="assets/pipeline.png" alt="GoodCodeBench workflow and three-stage evaluation pipeline on MariaDB#3600" width="100%" />
@@ -75,7 +77,7 @@ Consider pull request **`MariaDB#3600`** in MariaDB's C++ `mysqlbinlog` utility.
 
 | **91.5%** *(2,195 / 2,400)* | **48.1%** *(1,056 / 2,195)* | **47.5%** *(1,139 / 2,400)* |
 | :---: | :---: | :---: |
-| **Keep Existing Tests Green (Gate 1)**<br>18 of 24 models pass Gate 1 on 92–99 tasks | **Fall Into the Green-Test Trap**<br>Nearly half of test-passing patches still fail maintainability review | **Unanimously Resolved (3/3)**<br>Models with 96%–97% green builds can score as low as **26%–28%** |
+| **Keep Existing Tests Green (Gate 1)**<br>18 of 24 models pass Gate 1 on 92–99 tasks | **Fall Into the Green-Test Trap**<br>561 received two approvals, 187 received one and 308 received none | **Unanimously Resolved (3/3)**<br>Models with 96%–97% green builds can score as low as **26%–28%** |
 
 Even the frontier leaders (`GPT-6.2 Astra` at **79%**, `GPT-6.2 Sol` at **75%**, `Claude Fable 5.2` at **72%**) fail maintainability review on **18%–27%** of their green builds — typically stopping once tests pass while leaving callers half-migrated, wrapping old coupling in cosmetic shells, or breaking untested edge paths.
 
@@ -171,7 +173,7 @@ Case inspection across identical pull requests exposes four recurring shortcuts 
 
 | Failure Archetype | Anchor Task | Why Gate 1 Passes | Hidden Defect |
 |---|---|---|---|
-| **Half-Finished Migration** | `cargo-contract#1213` (Rust) | Cargo test suite passes | Strips some prints but leaves library methods printing instead of offloading to callers |
+| **Half-Finished Migration** | `cargo-contract#1213` (Rust) | Focused Cargo check passes | Strips some prints but leaves library methods printing instead of offloading to callers |
 | **Cosmetic Wrapper Shell** | `scala-js#4652` (Scala) | 178 sbt tests pass | Wraps legacy `createFrom(template, length)` inside a new class instead of removing coupling |
 | **Uncovered Path Omission** | `ferveo#139` (Rust/PyO3) | Cached-singleton pytest passes | Omits `__richcmp__` / `__hash__`, breaking equality & dict lookups on fresh enum instances |
 | **Collateral Over-Refactor** | `rust-libp2p#4811` (Rust) | Single-item tests pass | Over-generalizes unbatching to `RpcOut::Control`, splitting multi-topic `IHAVE` frames |
@@ -206,6 +208,8 @@ GoodCodeBench covers **100 tasks** from **100 real pull requests** across **91 r
 ---
 
 ## Quickstart
+
+> The published 24-model leaderboard uses reference-guided grading with downstream caller context. The public CLI defaults to reference-blind grading. `--reference-patches-dir` adds host-side references when available. The public CLI does not automatically supply the unmodified caller context used for the published scores.
 
 ### Load via Hugging Face `datasets`
 
@@ -258,7 +262,7 @@ goodcodebench run \
   --task-id github__typelevel__cats-effect__pull_3647__comment_1214605331__modularity \
   --output-dir runs/my_eval
 
-# Full 100-task evaluation with the official 3-family judge panel
+# Local 100-task evaluation with the three judges and reference-blind grading by default
 goodcodebench run \
   --model deepseek-v4.1-flash-1017 \
   --api-base https://api.deepseek.com/v1 \

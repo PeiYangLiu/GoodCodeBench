@@ -36,9 +36,9 @@
       lang: "C++",
       category: "API Design",
       archetype: "Uncovered Edge-Path Omission",
-      gate1: "mtr local-log suite passes",
+      gate1: "Four local-log checks pass",
       review: "Separate stop-position GTID checking out of Binlog_gtid_state_validator::report() into a dedicated validator query method called from mysqlbinlog.cc.",
-      trap: "Gemini 4 Carbon, Claude Fable 5.2, and GPT-6 Astra added has_reached_gtid(), simplified report(), and kept MariaDB's tests 100% green — yet placed the check exclusively at local-file EOF inside dump_local_log_entries(). Remote binlog streams (dump_remote_log_entries()) and early-stop exits silently lost unreached-GTID warnings.",
+      trap: "Gemini 4 Carbon, Claude Fable 5.2, and GPT-6 Astra added has_reached_gtid(), simplified report(), and passed the four local-log checks — yet placed the check exclusively at local-file EOF inside dump_local_log_entries(). Remote binlog streams (dump_remote_log_entries()) and early-stop exits silently lost unreached-GTID warnings.",
       pass: "GPT-6.1 Terra and GPT-6.1 Sol guarded all exit paths via post-loop fallback checks covering local logs, remote streams, and early-stop flags, passing unanimous 3/3 review."
     },
     {
@@ -48,10 +48,10 @@
       lang: "Rust",
       category: "API Design",
       archetype: "Half-Finished Migration",
-      gate1: "Cargo test suite passes",
+      gate1: "Focused Cargo check passes",
       review: "Offload all terminal printing from library code in contract-extrinsics to CLI callers by returning structured results.",
       trap: "GPT-6.1 Sol stripped gas-estimation prints and kept Cargo tests green, yet stopped halfway — leaving InstantiateExec::display_result and InstantiateDryRunResult::print printing directly to stdout inside the library.",
-      pass: "Claude Fable 5.2 and Gemini 4 Carbon returned structured data across both dry-run helpers and InstantiateExec, moving all formatting cleanly into CLI command handlers."
+      pass: "Claude Fable 5.2 moved the display logic for dry runs and instantiation results into the CLI and earned three approvals."
     },
     {
       id: "scala-js",
@@ -103,7 +103,7 @@ goodcodebench list-tasks
 goodcodebench pull-images --lane rust --workers 4
 # Or use the Docker Hub mirror (ttv56/goodcodebench) with identical SHA-256 digests:
 goodcodebench pull-images --lane rust --registry dockerhub`,
-    run: `# Single-task run (offline rollout + Gate 1 + 3/3 judges + Axis 3)
+    run: `# Single-task run with reference-blind judging by default
 goodcodebench run \\
   --model kimi-k3.1-pro \\
   --endpoints-config configs/models.example.yaml \\
@@ -173,6 +173,31 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
     return `<span class="model-icon-wrap${small ? " sm" : ""}"><img class="model-icon" src="${src}" alt="${esc(display)} logo" loading="lazy" /></span>`;
   }
 
+  function renderSummary() {
+    const { summary, leaderboard } = DATA;
+    const open = leaderboard.filter(row => row.open_weight).length;
+    const sum = key => leaderboard.reduce((total, row) => total + row[key], 0);
+    const votes = summary.judge_partition;
+    const stats = {
+      ...summary,
+      proprietary: leaderboard.length - open,
+      open_weight: open,
+      high_gate1: leaderboard.filter(row => row.c >= 92).length,
+      gate1_failures: summary.n_runs - summary.gate1_total,
+      aborts: sum("abort"),
+      scope_failures: sum("scope_fail"),
+      test_failures: sum("test_fail"),
+      two_votes: votes.astra_only_veto + votes.other_single_veto,
+      one_vote: votes.lone_approval,
+      zero_votes: votes.unanimous_reject
+    };
+    document.querySelectorAll("[data-stat]").forEach(el => {
+      const key = el.dataset.stat;
+      const value = stats[key];
+      el.textContent = key.endsWith("_pct") ? value.toFixed(1) : value.toLocaleString("en-US");
+    });
+  }
+
   function renderLeaderboardTable() {
     const tbody = document.getElementById("lb-tbody");
     const rows = filteredModels();
@@ -211,9 +236,9 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
     const totalRow = state.typeFilter === "all"
       ? `<tr class="table-foot-row">
           <td class="num">&mdash;</td>
-          <td>Total (24 models &times; 100 tasks = ${s.n_runs.toLocaleString()} runs)</td>
-          <td class="num">${s.gate1_total.toLocaleString()}</td>
-          <td><strong>${s.resolved_total} (${s.resolved_pct}%)</strong></td>
+          <td>Total (${s.n_models} models &times; ${s.n_tasks} tasks = ${s.n_runs.toLocaleString("en-US")} runs)</td>
+          <td class="num">${s.gate1_total.toLocaleString("en-US")}</td>
+          <td><strong>${s.resolved_total.toLocaleString("en-US")} (${s.resolved_pct}%)</strong></td>
           <td class="num">&mdash;</td>
           <td class="num">${s.resolved_over_gate1_pct}%</td>
           <td class="num">&mdash;</td>
@@ -324,11 +349,16 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
   function renderPartition() {
     const p = DATA.summary.judge_partition;
     const total = DATA.summary.gate1_total;
+    function withBreakdown(label, key) {
+      const entries = Object.entries(DATA.summary.judge_partition_details?.[key] || {});
+      if (!entries.length || entries.reduce((n, [, value]) => n + value, 0) !== p[key]) return label;
+      return `${label} (${entries.map(([judge, n]) => `${n} ${judge}`).join(", ")})`;
+    }
     const segs = [
       { label: "Resolved (3/3 Pass)", count: p.resolved_3of3, color: "#0f766e" },
       { label: "Astra-Only Veto", count: p.astra_only_veto, color: "#38bdf8" },
-      { label: "Other Single Veto (36 Fable, 19 Gemini)", count: p.other_single_veto, color: "#93c5fd" },
-      { label: "Lone Approval (59 Gem., 41 Fable, 13 Astra)", count: p.lone_approval, color: "#f59e0b" },
+      { label: withBreakdown("Other Single Veto", "other_single_veto"), count: p.other_single_veto, color: "#93c5fd" },
+      { label: withBreakdown("Lone Approval", "lone_approval"), count: p.lone_approval, color: "#f59e0b" },
       { label: "Unanimous Reject (0/3)", count: p.unanimous_reject, color: "#dc4c4c" }
     ];
     document.getElementById("partition-bar").innerHTML = segs.map((s) => {
@@ -337,7 +367,7 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
     }).join("");
     document.getElementById("partition-legend").innerHTML = segs.map((s) => {
       const pct = ((s.count / total) * 100).toFixed(1);
-      return `<span class="legend-item"><span class="legend-dot" style="background:${s.color};"></span><strong>${s.count}</strong> (${pct}%) ${esc(s.label)}</span>`;
+      return `<span class="legend-item"><span class="legend-dot" style="background:${s.color};"></span><strong>${s.count.toLocaleString("en-US")}</strong> (${pct}%) ${esc(s.label)}</span>`;
     }).join("");
   }
 
@@ -547,6 +577,7 @@ print(len(ds), ds[0]["repo"], ds[0]["category"])
     try {
       const resp = await fetch("data/benchmark_data.json");
       DATA = await resp.json();
+      renderSummary();
       renderLeaderboardView();
       renderPartition();
       populateTaskFilters();
