@@ -14,9 +14,6 @@
     "claude-fable-5.2",
     "gemini-4-carbon"
   ],
-  "notes": [
-    "Two of 876 judge ballots in the Dec 28, 2026 three-model extension (claude-opus-5.6 on dotnet/efcore#39369 and gemini-4-hydrogen on dafny-lang/dafny#4342) could not be retrieved from claude-fable-5.2 due to upstream API unavailability and are conservatively counted as fail (0). Both tasks were already vetoed by gpt-6-astra, so unanimous 3/3 resolution scores and LOFO scores are strictly invariant."
-  ],
   "leaderboard": [
     {
       "rank": 1,
