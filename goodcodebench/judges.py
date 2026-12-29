@@ -164,7 +164,7 @@ def default_max_reasoning_effort(model_name: str) -> str | None:
     low = (model_name or "").lower()
     if low.startswith(("gpt-6", "claude-opus-5", "claude-sonnet-5", "claude-fable-5", "deepseek-v4", "kimi-", "glm-5", "qwen4-", "qwen3.8-2.4t")):
         return "max"
-    if low.startswith(("grok-4", "gemini-4-neon")):
+    if low.startswith(("grok-4", "gemini-4-neon", "gemini-4-hydrogen")):
         return "xhigh"
     if low.startswith("gemini-"):
         return "high"

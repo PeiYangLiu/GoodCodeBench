@@ -5,21 +5,24 @@ rank,model_id,display_name,type,reasoning_setting,tasks,gate1_passed,resolved_3o
 4,gpt-6.1-terra,GPT-6.1 Terra,Proprietary,max,100,98,71,62,80,72.4,82,0,2,0
 5,gpt-6-astra,GPT-6 Astra,Proprietary,max,100,97,70,61,79,72.2,84,0,0,3
 6,gpt-6.1-sol,GPT-6.1 Sol,Proprietary,max,100,97,69,60,78,71.1,84,1,0,2
-7,gpt-6.3-astra,GPT-6.3 Astra,Proprietary,max,100,94,67,58,76,71.3,87,0,1,5
-8,claude-opus-5.5,Claude Opus 5.5,Proprietary,max (adaptive),100,88,58,48,67,65.9,58,0,8,4
-9,gemini-4-neon,Gemini 4 Neon,Proprietary,xhigh,100,97,54,44,64,55.7,54,0,1,2
-10,grok-4.7,Grok-4.7,Proprietary,xhigh,100,94,49,39,59,52.1,49,0,3,3
-11,gemini-4-carbon,Gemini 4 Carbon,Proprietary,high,100,96,46,36,56,47.9,46,0,0,4
-12,qwen4-max,Qwen4-Max,Proprietary,max,100,99,46,36,56,46.5,46,0,0,1
-13,claude-sonnet-5.5,Claude Sonnet 5.5,Proprietary,max (adaptive),100,83,44,34,54,53.0,44,0,13,4
-14,kimi-k3.1-pro,Kimi-K3.1-Pro,Open-weight,max,100,97,41,31,51,42.3,41,0,0,3
-15,gpt-6-luna,GPT-6 Luna,Proprietary,max,100,96,40,30,50,41.7,61,0,2,2
-16,qwen3.8-2.4t-a95b,Qwen3.8-2.4T-A95B,Open-weight,max,100,92,38,29,48,41.3,38,0,7,1
-17,kimi-k3,Kimi-K3,Open-weight,max,100,93,38,29,48,40.9,38,0,4,3
-18,deepseek-v4.1-flash-1214,DeepSeek-V4.1-Flash-1214,Open-weight,max,100,95,34,25,43,35.8,34,0,3,2
-19,glm-5.4,GLM-5.4,Proprietary,max,100,87,33,24,42,37.9,33,0,9,4
-20,glm-5.3,GLM-5.3,Open-weight,max,100,78,33,24,42,42.3,33,5,13,4
-21,deepseek-v4.1-flash-1017,DeepSeek-V4.1-Flash-1017,Open-weight,max,100,96,28,20,37,29.2,28,0,2,2
-22,gemini-3.8-flash,Gemini 3.8 Flash,Proprietary,high,100,97,26,18,35,26.8,27,0,0,3
-23,qwen3.8-27b,Qwen3.8-27B,Open-weight,xhigh (default),100,75,24,16,33,32.0,24,22,1,2
-24,gemma-4-31b-it,Gemma-4-31B-IT,Open-weight,think (enable_thinking=true),100,57,4,1,8,7.0,4,0,5,38
+7,claude-sonnet-5.6,Claude Sonnet 5.6,Proprietary,max (adaptive),100,99,68,59,77,68.7,69,0,0,1
+8,claude-opus-5.6,Claude Opus 5.6,Proprietary,max (adaptive),100,96,67,58,76,69.8,68,0,4,0
+9,gpt-6.3-astra,GPT-6.3 Astra,Proprietary,max,100,94,67,58,76,71.3,87,0,1,5
+10,claude-opus-5.5,Claude Opus 5.5,Proprietary,max (adaptive),100,88,58,48,67,65.9,58,0,8,4
+11,gemini-4-neon,Gemini 4 Neon,Proprietary,xhigh,100,97,54,44,64,55.7,54,0,1,2
+12,gemini-4-hydrogen,Gemini 4 Hydrogen,Proprietary,xhigh,100,97,49,40,59,50.5,49,0,1,2
+13,grok-4.7,Grok-4.7,Proprietary,xhigh,100,94,49,39,59,52.1,49,0,3,3
+14,gemini-4-carbon,Gemini 4 Carbon,Proprietary,high,100,96,46,36,56,47.9,46,0,0,4
+15,qwen4-max,Qwen4-Max,Proprietary,max,100,99,46,36,56,46.5,46,0,0,1
+16,claude-sonnet-5.5,Claude Sonnet 5.5,Proprietary,max (adaptive),100,83,44,34,54,53.0,44,0,13,4
+17,kimi-k3.1-pro,Kimi-K3.1-Pro,Open-weight,max,100,97,41,31,51,42.3,41,0,0,3
+18,gpt-6-luna,GPT-6 Luna,Proprietary,max,100,96,40,30,50,41.7,61,0,2,2
+19,qwen3.8-2.4t-a95b,Qwen3.8-2.4T-A95B,Open-weight,max,100,92,38,29,48,41.3,38,0,7,1
+20,kimi-k3,Kimi-K3,Open-weight,max,100,93,38,29,48,40.9,38,0,4,3
+21,deepseek-v4.1-flash-1214,DeepSeek-V4.1-Flash-1214,Open-weight,max,100,95,34,25,43,35.8,34,0,3,2
+22,glm-5.4,GLM-5.4,Proprietary,max,100,87,33,24,42,37.9,33,0,9,4
+23,glm-5.3,GLM-5.3,Open-weight,max,100,78,33,24,42,42.3,33,5,13,4
+24,deepseek-v4.1-flash-1017,DeepSeek-V4.1-Flash-1017,Open-weight,max,100,96,28,20,37,29.2,28,0,2,2
+25,gemini-3.8-flash,Gemini 3.8 Flash,Proprietary,high,100,97,26,18,35,26.8,27,0,0,3
+26,qwen3.8-27b,Qwen3.8-27B,Open-weight,xhigh (default),100,75,24,16,33,32.0,24,22,1,2
+27,gemma-4-31b-it,Gemma-4-31B-IT,Open-weight,think (enable_thinking=true),100,57,4,1,8,7.0,4,0,5,38

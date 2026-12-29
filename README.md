@@ -17,7 +17,7 @@
   <a href="https://peiyangliu.github.io/GoodCodeBench/"><img src="https://img.shields.io/badge/Project%20Page-Live%20Leaderboard-0F766E?logo=githubpages&logoColor=white" alt="Project Page" /></a>
   <a href="https://github.com/PeiYangLiu/GoodCodeBench/actions/workflows/ci.yml"><img src="https://github.com/PeiYangLiu/GoodCodeBench/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench"><img src="https://img.shields.io/badge/HF%20Dataset-100%20Tasks-FFD21E?logo=huggingface&logoColor=black" alt="HF Dataset" /></a>
-  <a href="https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs"><img src="https://img.shields.io/badge/HF%20Runs-2%2C174%20Gated%20Patches-F59E0B?logo=huggingface&logoColor=white" alt="Gated Runs" /></a>
+  <a href="https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs"><img src="https://img.shields.io/badge/HF%20Runs-2%2C463%20Gated%20Patches-F59E0B?logo=huggingface&logoColor=white" alt="Gated Runs" /></a>
   <a href="https://huggingface.co/containers/PeiyangLiu/goodcodebench"><img src="https://img.shields.io/badge/HF%20Containers-100%20Offline%20Images-1E3A5F?logo=docker&logoColor=white" alt="HF Containers" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-334155" alt="MIT License" /></a>
 </p>
@@ -37,7 +37,7 @@
 
 ---
 
-**[December 21, 2026 results · arXiv v6](https://arxiv.org/abs/2612.07307v6)** — 24 models (16 proprietary and 8 open-weight) ran 100 tasks each. Of 2,400 runs, 2,195 passed Gate 1 and 1,139 earned all three approvals.
+**[December 29, 2026 results · 27 Models](https://arxiv.org/abs/2612.07307)** — 27 models (19 proprietary and 8 open-weight) ran 100 tasks each. Of 2,700 runs, 2,487 passed Gate 1 and 1,323 earned all three approvals (adding `Claude Sonnet 5.6` at 68%, `Claude Opus 5.6` at 67%, and `Gemini 4 Hydrogen` at 49%).
 
 ## Resource Hub
 
@@ -45,9 +45,9 @@ GoodCodeBench is organized into four complementary public resources (code & issu
 
 | Resource | Location | Contents & Access |
 |---|---|---|
-| **Code, CLI & Project Page** | [GitHub `PeiYangLiu/GoodCodeBench`](https://github.com/PeiYangLiu/GoodCodeBench) · [Project Page](https://peiyangliu.github.io/GoodCodeBench/) | Evaluation harness (`goodcodebench`), static analyzer, tests, interactive 24-model leaderboard & 100-task explorer (MIT). |
-| **Benchmark Dataset & Leaderboard** | [HF `PeiyangLiu/GoodCodeBench`](https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench) | Public 100-task Parquet / JSONL (`load_dataset`), 24-model leaderboard tables, and Axis 3 run-level telemetry (MIT). |
-| **Gated Candidate Runs & Patches** | [HF `PeiyangLiu/GoodCodeBench-Runs`](https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs) | Auto-gated `2,195` Gate-1 runs (`2,174` redistributable patches + structured 3-family verdicts, no free-text rationales; upstream `start_sha` licenses). |
+| **Code, CLI & Project Page** | [GitHub `PeiYangLiu/GoodCodeBench`](https://github.com/PeiYangLiu/GoodCodeBench) · [Project Page](https://peiyangliu.github.io/GoodCodeBench/) | Evaluation harness (`goodcodebench`), static analyzer, tests, interactive 27-model leaderboard & 100-task explorer (MIT). |
+| **Benchmark Dataset & Leaderboard** | [HF `PeiyangLiu/GoodCodeBench`](https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench) | Public 100-task Parquet / JSONL (`load_dataset`), 27-model leaderboard tables, and Axis 3 run-level telemetry (MIT). |
+| **Gated Candidate Runs & Patches** | [HF `PeiyangLiu/GoodCodeBench-Runs`](https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs) | Auto-gated `2,487` Gate-1 runs (`2,463` redistributable patches + structured 3-family verdicts, no free-text rationales; upstream `start_sha` licenses). |
 | **100 Offline Docker Images** | [HF `cr.hf.co/peiyangliu/goodcodebench`](https://huggingface.co/containers/PeiyangLiu/goodcodebench) · [Docker Hub mirror](https://hub.docker.com/r/ttv56/goodcodebench) | 100 self-contained `network=none` environments with identical pinned SHA-256 digests (`95.4 GB` deduplicated on HF; anonymous pull). |
 
 ---
@@ -73,11 +73,11 @@ Consider pull request **`MariaDB#3600`** in MariaDB's C++ `mysqlbinlog` utility.
 
 <br />
 
-### What We Found Across 2,400 Runs (24 Models × 100 Real PR Reviews)
+### What We Found Across 2,700 Runs (27 Models × 100 Real PR Reviews)
 
-| **91.5%** *(2,195 / 2,400)* | **48.1%** *(1,056 / 2,195)* | **47.5%** *(1,139 / 2,400)* |
+| **92.1%** *(2,487 / 2,700)* | **46.8%** *(1,164 / 2,487)* | **49.0%** *(1,323 / 2,700)* |
 | :---: | :---: | :---: |
-| **Keep Existing Tests Green (Gate 1)**<br>18 of 24 models pass Gate 1 on 92–99 tasks | **Fall Into the Green-Test Trap**<br>561 received two approvals, 187 received one and 308 received none | **Unanimously Resolved (3/3)**<br>Models with 96%–97% green builds can score as low as **26%–28%** |
+| **Keep Existing Tests Green (Gate 1)**<br>21 of 27 models pass Gate 1 on 92–99 tasks | **Fall Into the Green-Test Trap**<br>646 received two approvals, 206 received one and 312 received none | **Unanimously Resolved (3/3)**<br>Models with 96%–97% green builds can score as low as **26%–28%** |
 
 Even the frontier leaders (`GPT-6.2 Astra` at **79%**, `GPT-6.2 Sol` at **75%**, `Claude Fable 5.2` at **72%**) fail maintainability review on **18%–27%** of their green builds — typically stopping once tests pass while leaving callers half-migrated, wrapping old coupling in cosmetic shells, or breaking untested edge paths.
 
@@ -106,12 +106,12 @@ Measuring Pass-to-Pass maintainability at repository scale breaks three assumpti
 ## Leaderboard
 
 <div align="center">
-  <img src="assets/leaderboard.png" alt="GoodCodeBench Leaderboard across 24 models (2,400 runs)" width="98%" />
+  <img src="assets/leaderboard.png" alt="GoodCodeBench Leaderboard across 27 models (2,700 runs)" width="98%" />
 </div>
 
 <br />
 
-Official **24-model** results on **GoodCodeBench** (`N = 100` tasks across 91 repositories, `2,400` runs; counts equal percentages; machine-readable tables in [`leaderboard/`](leaderboard/); gated candidate patches and structured verdicts at [`PeiyangLiu/GoodCodeBench-Runs`](https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs)). Every model runs in identical offline `mini-swe-agent` containers at its highest natively supported reasoning setting. A patch is **Resolved** only when it clears **Gate 1 (`C`)** (clean submission, non-empty in-scope diff, offline build & existing tests) and receives unanimous **3/3 approval** from all three judge families (`gpt-6-astra`, `claude-fable-5.2`, `gemini-4-carbon`). **LOFO** reports Leave-One-Family-Out agreement excluding any same-vendor judge.
+Official **27-model** results on **GoodCodeBench** (`N = 100` tasks across 91 repositories, `2,700` runs; counts equal percentages; machine-readable tables in [`leaderboard/`](leaderboard/); gated candidate patches and structured verdicts at [`PeiyangLiu/GoodCodeBench-Runs`](https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs)). Every model runs in identical offline `mini-swe-agent` containers at its highest natively supported reasoning setting. A patch is **Resolved** only when it clears **Gate 1 (`C`)** (clean submission, non-empty in-scope diff, offline build & existing tests) and receives unanimous **3/3 approval** from all three judge families (`gpt-6-astra`, `claude-fable-5.2`, `gemini-4-carbon`). **LOFO** reports Leave-One-Family-Out agreement excluding any same-vendor judge.
 
 | # | Model | Type | Gate 1 (`C`) | Resolved (`3/3`) | 95% CI | Res. / Gate 1 | LOFO |
 |---:|---|---|---:|---:|:---:|---:|---:|
@@ -121,53 +121,57 @@ Official **24-model** results on **GoodCodeBench** (`N = 100` tasks across 91 re
 | 4 | GPT-6.1 Terra | Proprietary | 98 | 71 | [62, 80] | 72.4% | 82 |
 | 5 | GPT-6 Astra | Proprietary | 97 | 70 | [61, 79] | 72.2% | 84 |
 | 6 | GPT-6.1 Sol | Proprietary | 97 | 69 | [60, 78] | 71.1% | 84 |
-| 7 | GPT-6.3 Astra | Proprietary | 94 | 67 | [58, 76] | 71.3% | 87 |
-| 8 | Claude Opus 5.5 | Proprietary | 88 | 58 | [48, 67] | 65.9% | 58 |
-| 9 | Gemini 4 Neon | Proprietary | 97 | 54 | [44, 64] | 55.7% | 54 |
-| 10 | Grok-4.7 | Proprietary | 94 | 49 | [39, 59] | 52.1% | 49 |
-| 11 | Gemini 4 Carbon | Proprietary | 96 | 46 | [36, 56] | 47.9% | 46 |
-| 12 | Qwen4-Max | Proprietary | **99** | 46 | [36, 56] | 46.5% | 46 |
-| 13 | Claude Sonnet 5.5 | Proprietary | 83 | 44 | [34, 54] | 53.0% | 44 |
-| 14 | **Kimi-K3.1-Pro** | Open-weight | 97 | **41** | [31, 51] | 42.3% | 41 |
-| 15 | GPT-6 Luna | Proprietary | 96 | 40 | [30, 50] | 41.7% | 61 |
-| 16 | Qwen3.8-2.4T-A95B | Open-weight | 92 | 38 | [29, 48] | 41.3% | 38 |
-| 17 | Kimi-K3 | Open-weight | 93 | 38 | [29, 48] | 40.9% | 38 |
-| 18 | DeepSeek-V4.1-Flash-1214 | Open-weight | 95 | 34 | [25, 43] | 35.8% | 34 |
-| 19 | GLM-5.4 | Proprietary | 87 | 33 | [24, 42] | 37.9% | 33 |
-| 20 | GLM-5.3 | Open-weight | 78 | 33 | [24, 42] | 42.3% | 33 |
-| 21 | DeepSeek-V4.1-Flash-1017 | Open-weight | 96 | 28 | [20, 37] | 29.2% | 28 |
-| 22 | Gemini 3.8 Flash | Proprietary | 97 | 26 | [18, 35] | 26.8% | 27 |
-| 23 | Qwen3.8-27B | Open-weight | 75 | 24 | [16, 33] | 32.0% | 24 |
-| 24 | Gemma-4-31B-IT | Open-weight | 57 | 4 | [1, 8] | 7.0% | 4 |
-| | **Total (2,400 runs)** | | **2,195 (91.5%)** | **1,139 (47.5%)** | | **51.9%** | |
+| 7 | Claude Sonnet 5.6 | Proprietary | **99** | 68 | [59, 77] | 68.7% | 69 |
+| 8 | Claude Opus 5.6 | Proprietary | 96 | 67 | [58, 76] | 69.8% | 68 |
+| 9 | GPT-6.3 Astra | Proprietary | 94 | 67 | [58, 76] | 71.3% | 87 |
+| 10 | Claude Opus 5.5 | Proprietary | 88 | 58 | [48, 67] | 65.9% | 58 |
+| 11 | Gemini 4 Neon | Proprietary | 97 | 54 | [44, 64] | 55.7% | 54 |
+| 12 | Gemini 4 Hydrogen | Proprietary | 97 | 49 | [40, 59] | 50.5% | 49 |
+| 13 | Grok-4.7 | Proprietary | 94 | 49 | [39, 59] | 52.1% | 49 |
+| 14 | Gemini 4 Carbon | Proprietary | 96 | 46 | [36, 56] | 47.9% | 46 |
+| 15 | Qwen4-Max | Proprietary | **99** | 46 | [36, 56] | 46.5% | 46 |
+| 16 | Claude Sonnet 5.5 | Proprietary | 83 | 44 | [34, 54] | 53.0% | 44 |
+| 17 | **Kimi-K3.1-Pro** | Open-weight | 97 | **41** | [31, 51] | 42.3% | 41 |
+| 18 | GPT-6 Luna | Proprietary | 96 | 40 | [30, 50] | 41.7% | 61 |
+| 19 | Qwen3.8-2.4T-A95B | Open-weight | 92 | 38 | [29, 48] | 41.3% | 38 |
+| 20 | Kimi-K3 | Open-weight | 93 | 38 | [29, 48] | 40.9% | 38 |
+| 21 | DeepSeek-V4.1-Flash-1214 | Open-weight | 95 | 34 | [25, 43] | 35.8% | 34 |
+| 22 | GLM-5.4 | Proprietary | 87 | 33 | [24, 42] | 37.9% | 33 |
+| 23 | GLM-5.3 | Open-weight | 78 | 33 | [24, 42] | 42.3% | 33 |
+| 24 | DeepSeek-V4.1-Flash-1017 | Open-weight | 96 | 28 | [20, 37] | 29.2% | 28 |
+| 25 | Gemini 3.8 Flash | Proprietary | 97 | 26 | [18, 35] | 26.8% | 27 |
+| 26 | Qwen3.8-27B | Open-weight | 75 | 24 | [16, 33] | 32.0% | 24 |
+| 27 | Gemma-4-31B-IT | Open-weight | 57 | 4 | [1, 8] | 7.0% | 4 |
+| | **Total (2,700 runs)** | | **2,487 (92.1%)** | **1,323 (49.0%)** | | **53.2%** | |
 
 > **Key Findings**
-> - **Green builds mask an over 3x quality gap**: Eighteen of 24 models pass Gate 1 on **92–99** tasks (`Qwen4-Max` leads Gate 1 at `99`), yet green-build conversion (`Res. / Gate 1`) plunges from **82.3%** (`GPT-6.2 Astra`) and **78.9%** (`GPT-6.2 Sol`) to **26.8%** (`Gemini 3.8 Flash`) and **29.2%** (`DeepSeek-V4.1-Flash-1017`).
-> - **Sharp tier separation**: The frontier tier is led by `GPT-6.2 Astra` (**79%**) and `GPT-6.2 Sol` (**75%**), followed by `Claude Fable 5.2` (**72%**), `GPT-6.1 Terra` (**71%**), `GPT-6 Astra` (**70%**), `GPT-6.1 Sol` (**69%**), and `GPT-6.3 Astra` (**67%**), ahead of mid-tier models (`33%–58%`, including `Claude Opus 5.5` `58%`, `Gemini 4 Neon` `54%`, `Grok-4.7` `49%`, `Gemini 4 Carbon` & `Qwen4-Max` `46%`, `Claude Sonnet 5.5` `44%`, and open-weight leaders `Kimi-K3.1-Pro` `41%`, `Qwen3.8-2.4T-A95B` & `Kimi-K3` `38%`, and `DeepSeek-V4.1-Flash-1214` `34%`). Exact two-sided McNemar tests with Holm-Bonferroni correction separate **130 of 276** pairs (`p_Holm < 0.05`).
-> - **Cross-file design is the bottleneck**: Average resolution drops from localized **Duplication** (`56.5%`) and **Complexity** (`54.9%`) down to cross-file **Modularity** (`45.2%`) and **API Design** (`38.7%`), where top-3 proprietary models beat top-3 open-weight models by **33.3 points** (`65.3%` vs. `32.0%`).
-> - **No temporal contamination cliff**: Across 2022–2026 PRs (`27` tasks from `2025–2026`), none of the 24 models shows a significant correlation with PR date (`Spearman rho in [-0.260, +0.101]`, all `p_Holm > 0.21`).
+> - **Green builds mask an over 3x quality gap**: Twenty-one of 27 models pass Gate 1 on **92–99** tasks (`Claude Sonnet 5.6` and `Qwen4-Max` co-lead Gate 1 at `99`), yet green-build conversion (`Res. / Gate 1`) plunges from **82.3%** (`GPT-6.2 Astra`) and **78.9%** (`GPT-6.2 Sol`) to **26.8%** (`Gemini 3.8 Flash`) and **29.2%** (`DeepSeek-V4.1-Flash-1017`).
+> - **Sharp tier separation & generational leaps**: The 9-model frontier tier spans **67%–79%**, led by `GPT-6.2 Astra` (**79%**) and `GPT-6.2 Sol` (**75%**), followed by `Claude Fable 5.2` (**72%**), `GPT-6.1 Terra` (**71%**), `GPT-6 Astra` (**70%**), `GPT-6.1 Sol` (**69%**), `Claude Sonnet 5.6` (**68%**, up **+24** over `Sonnet 5.5`, `p_Holm = 0.015`), `Claude Opus 5.6` (**67%**, up **+9** over `Opus 5.5`), and `GPT-6.3 Astra` (**67%**), ahead of mid-tier models (`33%–58%`, including `Claude Opus 5.5` `58%`, `Gemini 4 Neon` `54%`, `Gemini 4 Hydrogen` & `Grok-4.7` `49%`, `Gemini 4 Carbon` & `Qwen4-Max` `46%`, `Claude Sonnet 5.5` `44%`, and open-weight leaders `Kimi-K3.1-Pro` `41%`, `Qwen3.8-2.4T-A95B` & `Kimi-K3` `38%`, and `DeepSeek-V4.1-Flash-1214` `34%`). Exact two-sided McNemar tests with Holm-Bonferroni correction separate **155 of 351** pairs (`p_Holm < 0.05`).
+> - **Cross-file design is the bottleneck**: Average resolution drops from localized **Duplication** (`58.9%`) and **Complexity** (`55.8%`) down to cross-file **Modularity** (`46.2%`) and **API Design** (`40.3%`), where top-3 proprietary models beat top-3 open-weight models by **33.3 points** (`65.3%` vs. `32.0%`).
+> - **Temporal robustness**: Across 2022–2026 PRs (`27` tasks from `2025–2026`), 26 of 27 models show no significant correlation with PR date (`Spearman rho in [-0.260, +0.101]`, all `p_Holm > 0.23`), with only `Claude Opus 5.6` showing a negative correlation on unanimous 3/3 (`rho = -0.331`, `p_Holm = 0.027`; non-significant on majority 2/3, `rho = -0.124`, `p = 0.219`).
+> - **Note on Dec 28 extension completeness**: Two of 876 judge ballots in the three-model Dec 28 extension (`Claude Opus 5.6` on `dotnet/efcore#39369` and `Gemini 4 Hydrogen` on `dafny-lang/dafny#4342`) could not be retrieved from `claude-fable-5.2` due to upstream API unavailability and are conservatively counted as fail (`0`). Both tasks were already vetoed by `gpt-6-astra`, so unanimous 3/3 resolution scores and LOFO scores are strictly unaffected.
 
 ---
 
 ## Three-Stage Evaluation Protocol
 
-1. **Gate 1 — Build, Scope, and Existing Tests (`C`)**: Replays `candidate.patch` onto a clean offline container (`--network=none`) at pre-review commit `s`, restores standalone test files outside scope while preserving whitelisted mechanical call-site sync edits on **23 designated tasks** (`allow_test_callsite_sync_files`), runs offline build and test commands, and verifies minimum executed test counts across Cargo, CTest, Go, Maven, Gradle, sbt, .NET, PHPUnit, pytest, and Bazel logs. Gate 1 filters 205 broken runs across our 2,400 evaluations (28 aborts, 78 empty/out-of-scope diffs, 99 build/test failures).
+1. **Gate 1 — Build, Scope, and Existing Tests (`C`)**: Replays `candidate.patch` onto a clean offline container (`--network=none`) at pre-review commit `s`, restores standalone test files outside scope while preserving whitelisted mechanical call-site sync edits on **23 designated tasks** (`allow_test_callsite_sync_files`), runs offline build and test commands, and verifies minimum executed test counts across Cargo, CTest, Go, Maven, Gradle, sbt, .NET, PHPUnit, pytest, and Bazel logs. Gate 1 filters 213 broken runs across our 2,700 evaluations (28 aborts, 83 empty/out-of-scope diffs, 102 build/test failures).
 2. **Gate 2 — Three-Family Unanimous Judge Panel (`J`)**: Audits every Gate-1-passing diff (`C = 1`) independently with **GPT-6 Astra** (OpenAI), **Claude Fable 5.2** (Anthropic), and **Gemini 4 Carbon** (Google). Each anonymized packet includes the verbatim review, full pre-review source files, candidate diff, Gate 1 test counts, AST-extracted unmodified downstream callers, and (in the paper's reference-guided protocol) the host-only upstream human follow-up patch.
    - **Completeness without design lock-in**: On `llama.cpp#32669` (C++), the reference commit exposes all six target graph builders so a patch missing `build_moe_ffn` is caught; conversely, alternative designs on `typedb#6632` (Java) and `iroha#2582` (Rust) pass review despite differing in structure from the human commit.
    - **Bias control & bug detection**: Requiring all four boolean checks (`fulfills_review`, `behavior_preserved`, `substantive_improvement`, `no_regression`), `quality_score >= 4`, and **3/3 unanimity** blocks all **10 lone self-approvals** from lenient judges (`Fable 5.2` 100% self-pass, `Carbon` 92.7% self-pass) and catches subtle defects that slip past peers (such as an uniterated lazy `IEnumerable` turning traversal into a silent no-op on `dafny#4342`).
-3. **Axis 3 — Static Code Metrics (`O`)**: Runs deterministic Lizard and Pygments analysis on each task's reviewed target file across the `2,125` green builds with measurable target-file functions (`97/100` tasks; `70` runs on 3 declaration-only target files excluded — see [`leaderboard/axis3_runs.csv`](leaderboard/axis3_runs.csv) and [`leaderboard/axis3_exclusions.csv`](leaderboard/axis3_exclusions.csv)) to measure paired shifts in peak and mean cyclomatic complexity (`ΔCC_max`, `ΔCC_mean`), maximum function length (`ΔNLOC_max`), and Type-1 token clone ratio.
+3. **Axis 3 — Static Code Metrics (`O`)**: Runs deterministic Lizard and Pygments analysis on each task's reviewed target file across the `2,407` green builds with measurable target-file functions (`97/100` tasks; `80` runs on 3 declaration-only target files excluded — see [`leaderboard/axis3_runs.csv`](leaderboard/axis3_runs.csv) and [`leaderboard/axis3_exclusions.csv`](leaderboard/axis3_exclusions.csv)) to measure paired shifts in peak and mean cyclomatic complexity (`ΔCC_max`, `ΔCC_mean`), maximum function length (`ΔNLOC_max`), and Type-1 token clone ratio.
 
 ---
 
 ## Inside the Green-Test Trap
 
 <div align="center">
-  <img src="assets/failure_anatomy.png" alt="Failure defect rates and static maintainability deltas on 2,125 green builds" width="98%" />
+  <img src="assets/failure_anatomy.png" alt="Failure defect rates and static maintainability deltas on 2,407 green builds" width="98%" />
 </div>
 
 <br />
 
-Across the **1,056 Green-Test Traps** (`48.1%` of Gate-1-passing runs), static analysis confirms that **Resolved** patches (`n = 1,092`) cut structural complexity and clones significantly further than unapproved green builds (`n = 1,033`): `ΔCC_max = -1.61` vs. `-0.94` (`p = 4.2e-3` one-sided, `8.4e-3` two-sided), `ΔCC_mean = -0.308` vs. `-0.168` (`p = 5.2e-7`), `ΔNLOC_max = -9.77` vs. `-7.88` (`p = 5.4e-7`), and clone ratio `-2.16` vs. `-0.79` pp (`p = 6.3e-6`). At the same time, raw shrinkage alone is gameable (`Qwen3.8-2.4T-A95B` at `-11.60` and `GLM-5.3` at `-9.77` post the steepest `ΔNLOC_max` cuts yet resolve only `38%` and `33%`), underscoring why execution, static metrics, and semantic review belong together.
+Across the **1,164 Green-Test Traps** (`46.8%` of Gate-1-passing runs), static analysis confirms that **Resolved** patches (`n = 1,267`) cut structural complexity and clones significantly further than unapproved green builds (`n = 1,140`): `ΔCC_max = -1.63` vs. `-0.95` (`p = 7.7e-3` one-sided, `1.5e-2` two-sided), `ΔCC_mean = -0.306` vs. `-0.165` (`p = 1.5e-7`), `ΔNLOC_max = -9.88` vs. `-7.68` (`p = 4.5e-7`), and clone ratio `-2.16` vs. `-0.76` pp (`p = 1.1e-7`). At the same time, raw shrinkage alone is gameable (`Qwen3.8-2.4T-A95B` at `-11.60` and `GLM-5.3` at `-9.77` post the steepest `ΔNLOC_max` cuts yet resolve only `38%` and `33%`), underscoring why execution, static metrics, and semantic review belong together.
 
 Case inspection across identical pull requests exposes four recurring shortcuts behind green tests:
 
@@ -209,7 +213,7 @@ GoodCodeBench covers **100 tasks** from **100 real pull requests** across **91 r
 
 ## Quickstart
 
-> The published 24-model leaderboard uses reference-guided grading with downstream caller context. The public CLI defaults to reference-blind grading. `--reference-patches-dir` adds host-side references when available. The public CLI does not automatically supply the unmodified caller context used for the published scores.
+> The published 27-model leaderboard uses reference-guided grading with downstream caller context. The public CLI defaults to reference-blind grading. `--reference-patches-dir` adds host-side references when available. The public CLI does not automatically supply the unmodified caller context used for the published scores.
 
 ### Load via Hugging Face `datasets`
 
@@ -297,9 +301,9 @@ python -m goodcodebench.objective_metrics --before before.cpp --after after.cpp 
 
 | Model(s) | Highest Native Reasoning / Thinking Setting | Max Output Tokens | Context Window |
 |---|---|---:|---:|
-| `claude-fable-5.2`, `claude-opus-5.5`, `claude-sonnet-5.5` | `effort="max"` (adaptive thinking) | 128,000 | 1M |
+| `claude-fable-5.2`, `claude-sonnet-5.6`, `claude-opus-5.6`, `claude-opus-5.5`, `claude-sonnet-5.5` | `effort="max"` (adaptive thinking) | 128,000 | 1M |
 | `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6-luna` | `reasoning_effort="max"` | 128,000 | 872K–1.05M |
-| `gemini-4-neon` | `reasoning_effort="xhigh"` *(highest tier; no `max`)* | 128,000 | 1M |
+| `gemini-4-neon`, `gemini-4-hydrogen` | `reasoning_effort="xhigh"` *(highest tier; no `max`)* | 128,000 / 65,536 | 1M |
 | `grok-4.7` | `reasoning_effort="xhigh"` *(highest tier; no `max`)* | 128,000 | 372K |
 | `gemini-4-carbon`, `gemini-3.8-flash` | `reasoning_effort="high"` *(highest tier; no `max`)* | 64,000 / 65,536 | 1M |
 | `qwen4-max`, `qwen3.8-2.4t-a95b`, `glm-5.4` | `reasoning_effort="max"` | 131,072 | 1M |
@@ -312,7 +316,7 @@ python -m goodcodebench.objective_metrics --before before.cpp --after after.cpp 
 | `gemma-4-31b-it` | `chat_template_kwargs: {enable_thinking: true, clear_thinking: false, preserve_thinking: true}` | 65,536 | 262K |
 
 - **Reference-Blind Default vs. Reference-Guided Paper Protocol**: Solver containers never receive `/opt/oracle`, grading harnesses, or upstream follow-up patches, and Git remotes/post-review history are stripped. To prevent benchmark contamination, upstream human follow-up patches are excluded from this public repository: `goodcodebench run` performs **reference-blind** 3/3 judging by default (passing reviewed before/after source, candidate diff, and Gate 1 test status), and accepts host-only `<task_id>.patch` files via `--reference-patches-dir` for reference-guided grading.
-- **Gated Candidate Patches & Structured Verdicts**: To support independent grader and failure-mode research while blocking anonymous pretraining crawlers and honoring upstream repository licenses, all 2,195 Gate-1 runs (`2,174` redistributable candidate patches across 99/100 tasks + structured 3-family verdicts under `judge_protocol="reference_guided"` without free-text rationales, plus full per-repo `start_sha` license attribution) are hosted in the auto-gated dataset [`PeiyangLiu/GoodCodeBench-Runs`](https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs).
+- **Gated Candidate Patches & Structured Verdicts**: To support independent grader and failure-mode research while blocking anonymous pretraining crawlers and honoring upstream repository licenses, all 2,487 Gate-1 runs (`2,463` redistributable candidate patches across 99/100 tasks + structured 3-family verdicts under `judge_protocol="reference_guided"` without free-text rationales, plus full per-repo `start_sha` license attribution) are hosted in the auto-gated dataset [`PeiyangLiu/GoodCodeBench-Runs`](https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs).
 
 <details>
 <summary><strong>Repository Structure</strong></summary>
@@ -323,7 +327,7 @@ GoodCodeBench/
 ├── assets/                       # Light/dark logo assets and paper figures
 ├── configs/
 │   └── models.example.yaml       # Example OpenAI-compatible solver & judge endpoint config
-├── leaderboard/                  # Official 24-model leaderboard & Axis 3 run-level telemetry CSVs
+├── leaderboard/                  # Official 27-model leaderboard & Axis 3 run-level telemetry CSVs
 ├── data/
 │   ├── scope.ids                 # 100 benchmark task IDs
 │   ├── tasks.jsonl               # Unified 100-task manifest with years, Docker tags & SHA-256 digests

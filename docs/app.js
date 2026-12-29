@@ -6,6 +6,8 @@
     "gpt-6.2-astra": "assets/icons/openai.png",
     "gpt-6.2-sol": "assets/icons/openai.png",
     "claude-fable-5.2": "assets/icons/claude.png",
+    "claude-sonnet-5.6": "assets/icons/claude.png",
+    "claude-opus-5.6": "assets/icons/claude.png",
     "claude-opus-5.5": "assets/icons/claude.png",
     "claude-sonnet-5.5": "assets/icons/claude.png",
     "gpt-6.1-terra": "assets/icons/openai.png",
@@ -14,6 +16,7 @@
     "gpt-6-luna": "assets/icons/openai.png",
     "grok-4.7": "assets/icons/grok.png",
     "gemini-4-neon": "assets/icons/gemini.png",
+    "gemini-4-hydrogen": "assets/icons/gemini.png",
     "gemini-4-carbon": "assets/icons/gemini.png",
     "gemini-3.8-flash": "assets/icons/gemini.png",
     "kimi-k3.1-pro": "assets/icons/kimi.png",
@@ -118,7 +121,7 @@ goodcodebench leaderboard --models-dir runs/my_eval`,
 ds = load_dataset("PeiyangLiu/GoodCodeBench", split="test")
 print(len(ds), ds[0]["repo"], ds[0]["category"])
 
-# Companion gated 24-model runs (2,174 patches + structured verdicts)
+# Companion gated 27-model runs (2,463 patches + structured verdicts)
 # https://huggingface.co/datasets/PeiyangLiu/GoodCodeBench-Runs`
   };
 

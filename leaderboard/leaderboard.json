@@ -4,15 +4,18 @@
   "n_repos": 91,
   "n_languages": 13,
   "n_lanes": 7,
-  "n_models": 24,
-  "n_runs": 2400,
-  "gate1_total": 2195,
-  "resolved_3of3_total": 1139,
-  "green_test_traps_total": 1056,
+  "n_models": 27,
+  "n_runs": 2700,
+  "gate1_total": 2487,
+  "resolved_3of3_total": 1323,
+  "green_test_traps_total": 1164,
   "official_3family_judge_panel": [
     "gpt-6-astra",
     "claude-fable-5.2",
     "gemini-4-carbon"
+  ],
+  "notes": [
+    "Two of 876 judge ballots in the Dec 28, 2026 three-model extension (claude-opus-5.6 on dotnet/efcore#39369 and gemini-4-hydrogen on dafny-lang/dafny#4342) could not be retrieved from claude-fable-5.2 due to upstream API unavailability and are conservatively counted as fail (0). Both tasks were already vetoed by gpt-6-astra, so unanimous 3/3 resolution scores and LOFO scores are strictly invariant."
   ],
   "leaderboard": [
     {
@@ -119,6 +122,40 @@
     },
     {
       "rank": 7,
+      "model_id": "claude-sonnet-5.6",
+      "display_name": "Claude Sonnet 5.6",
+      "type": "Proprietary",
+      "reasoning_setting": "max (adaptive)",
+      "tasks": 100,
+      "gate1_passed": 99,
+      "resolved_3of3": 68,
+      "ci95_low": 59,
+      "ci95_high": 77,
+      "resolved_over_gate1_pct": 68.7,
+      "lofo_resolved": 69,
+      "gate1_abort": 0,
+      "gate1_scope_fail": 0,
+      "gate1_test_fail": 1
+    },
+    {
+      "rank": 8,
+      "model_id": "claude-opus-5.6",
+      "display_name": "Claude Opus 5.6",
+      "type": "Proprietary",
+      "reasoning_setting": "max (adaptive)",
+      "tasks": 100,
+      "gate1_passed": 96,
+      "resolved_3of3": 67,
+      "ci95_low": 58,
+      "ci95_high": 76,
+      "resolved_over_gate1_pct": 69.8,
+      "lofo_resolved": 68,
+      "gate1_abort": 0,
+      "gate1_scope_fail": 4,
+      "gate1_test_fail": 0
+    },
+    {
+      "rank": 9,
       "model_id": "gpt-6.3-astra",
       "display_name": "GPT-6.3 Astra",
       "type": "Proprietary",
@@ -135,7 +172,7 @@
       "gate1_test_fail": 5
     },
     {
-      "rank": 8,
+      "rank": 10,
       "model_id": "claude-opus-5.5",
       "display_name": "Claude Opus 5.5",
       "type": "Proprietary",
@@ -152,7 +189,7 @@
       "gate1_test_fail": 4
     },
     {
-      "rank": 9,
+      "rank": 11,
       "model_id": "gemini-4-neon",
       "display_name": "Gemini 4 Neon",
       "type": "Proprietary",
@@ -169,7 +206,24 @@
       "gate1_test_fail": 2
     },
     {
-      "rank": 10,
+      "rank": 12,
+      "model_id": "gemini-4-hydrogen",
+      "display_name": "Gemini 4 Hydrogen",
+      "type": "Proprietary",
+      "reasoning_setting": "xhigh",
+      "tasks": 100,
+      "gate1_passed": 97,
+      "resolved_3of3": 49,
+      "ci95_low": 40,
+      "ci95_high": 59,
+      "resolved_over_gate1_pct": 50.5,
+      "lofo_resolved": 49,
+      "gate1_abort": 0,
+      "gate1_scope_fail": 1,
+      "gate1_test_fail": 2
+    },
+    {
+      "rank": 13,
       "model_id": "grok-4.7",
       "display_name": "Grok-4.7",
       "type": "Proprietary",
@@ -186,7 +240,7 @@
       "gate1_test_fail": 3
     },
     {
-      "rank": 11,
+      "rank": 14,
       "model_id": "gemini-4-carbon",
       "display_name": "Gemini 4 Carbon",
       "type": "Proprietary",
@@ -203,7 +257,7 @@
       "gate1_test_fail": 4
     },
     {
-      "rank": 12,
+      "rank": 15,
       "model_id": "qwen4-max",
       "display_name": "Qwen4-Max",
       "type": "Proprietary",
@@ -220,7 +274,7 @@
       "gate1_test_fail": 1
     },
     {
-      "rank": 13,
+      "rank": 16,
       "model_id": "claude-sonnet-5.5",
       "display_name": "Claude Sonnet 5.5",
       "type": "Proprietary",
@@ -237,7 +291,7 @@
       "gate1_test_fail": 4
     },
     {
-      "rank": 14,
+      "rank": 17,
       "model_id": "kimi-k3.1-pro",
       "display_name": "Kimi-K3.1-Pro",
       "type": "Open-weight",
@@ -254,7 +308,7 @@
       "gate1_test_fail": 3
     },
     {
-      "rank": 15,
+      "rank": 18,
       "model_id": "gpt-6-luna",
       "display_name": "GPT-6 Luna",
       "type": "Proprietary",
@@ -271,7 +325,7 @@
       "gate1_test_fail": 2
     },
     {
-      "rank": 16,
+      "rank": 19,
       "model_id": "qwen3.8-2.4t-a95b",
       "display_name": "Qwen3.8-2.4T-A95B",
       "type": "Open-weight",
@@ -288,7 +342,7 @@
       "gate1_test_fail": 1
     },
     {
-      "rank": 17,
+      "rank": 20,
       "model_id": "kimi-k3",
       "display_name": "Kimi-K3",
       "type": "Open-weight",
@@ -305,7 +359,7 @@
       "gate1_test_fail": 3
     },
     {
-      "rank": 18,
+      "rank": 21,
       "model_id": "deepseek-v4.1-flash-1214",
       "display_name": "DeepSeek-V4.1-Flash-1214",
       "type": "Open-weight",
@@ -322,7 +376,7 @@
       "gate1_test_fail": 2
     },
     {
-      "rank": 19,
+      "rank": 22,
       "model_id": "glm-5.4",
       "display_name": "GLM-5.4",
       "type": "Proprietary",
@@ -339,7 +393,7 @@
       "gate1_test_fail": 4
     },
     {
-      "rank": 20,
+      "rank": 23,
       "model_id": "glm-5.3",
       "display_name": "GLM-5.3",
       "type": "Open-weight",
@@ -356,7 +410,7 @@
       "gate1_test_fail": 4
     },
     {
-      "rank": 21,
+      "rank": 24,
       "model_id": "deepseek-v4.1-flash-1017",
       "display_name": "DeepSeek-V4.1-Flash-1017",
       "type": "Open-weight",
@@ -373,7 +427,7 @@
       "gate1_test_fail": 2
     },
     {
-      "rank": 22,
+      "rank": 25,
       "model_id": "gemini-3.8-flash",
       "display_name": "Gemini 3.8 Flash",
       "type": "Proprietary",
@@ -390,7 +444,7 @@
       "gate1_test_fail": 3
     },
     {
-      "rank": 23,
+      "rank": 26,
       "model_id": "qwen3.8-27b",
       "display_name": "Qwen3.8-27B",
       "type": "Open-weight",
@@ -407,7 +461,7 @@
       "gate1_test_fail": 2
     },
     {
-      "rank": 24,
+      "rank": 27,
       "model_id": "gemma-4-31b-it",
       "display_name": "Gemma-4-31B-IT",
       "type": "Open-weight",
