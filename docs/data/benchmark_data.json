@@ -20,9 +20,9 @@
     "axis3_trap_n": 1140,
     "judge_partition": {
       "resolved_3of3": 1323,
-      "astra_only_veto": 559,
+      "astra_only_veto": 561,
       "other_single_veto": 87,
-      "lone_approval": 206,
+      "lone_approval": 204,
       "unanimous_reject": 312
     },
     "judge_partition_details": {
@@ -31,14 +31,14 @@
         "Gemini": 34
       },
       "lone_approval": {
-        "Gemini": 105,
+        "Gemini": 103,
         "Fable": 82,
         "Astra": 19
       }
     },
     "judge_rates": {
       "astra": 57.5,
-      "fable": 80.3,
+      "fable": 80.4,
       "gemini": 82.0
     }
   },
@@ -407,7 +407,7 @@
       "ge2_files_pct": 80.2,
       "judge_pass": {
         "astra": 71,
-        "fable": 93,
+        "fable": 94,
         "gemini": 92
       },
       "om": {
@@ -603,7 +603,7 @@
       "ge2_files_pct": 82.5,
       "judge_pass": {
         "astra": 52,
-        "fable": 80,
+        "fable": 81,
         "gemini": 90
       },
       "om": {

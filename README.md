@@ -77,7 +77,7 @@ Consider pull request **`MariaDB#3600`** in MariaDB's C++ `mysqlbinlog` utility.
 
 | **92.1%** *(2,487 / 2,700)* | **46.8%** *(1,164 / 2,487)* | **49.0%** *(1,323 / 2,700)* |
 | :---: | :---: | :---: |
-| **Keep Existing Tests Green (Gate 1)**<br>21 of 27 models pass Gate 1 on 92–99 tasks | **Fall Into the Green-Test Trap**<br>646 received two approvals, 206 received one and 312 received none | **Unanimously Resolved (3/3)**<br>Models with 96%–97% green builds can score as low as **26%–28%** |
+| **Keep Existing Tests Green (Gate 1)**<br>21 of 27 models pass Gate 1 on 92–99 tasks | **Fall Into the Green-Test Trap**<br>648 received two approvals, 204 received one and 312 received none | **Unanimously Resolved (3/3)**<br>Models with 96%–97% green builds can score as low as **26%–28%** |
 
 Even the frontier leaders (`GPT-6.2 Astra` at **79%**, `GPT-6.2 Sol` at **75%**, `Claude Fable 5.2` at **72%**) fail maintainability review on **18%–27%** of their green builds — typically stopping once tests pass while leaving callers half-migrated, wrapping old coupling in cosmetic shells, or breaking untested edge paths.
 
@@ -148,7 +148,7 @@ Official **27-model** results on **GoodCodeBench** (`N = 100` tasks across 91 re
 > - **Green builds mask an over 3x quality gap**: Twenty-one of 27 models pass Gate 1 on **92–99** tasks (`Claude Sonnet 5.6` and `Qwen4-Max` co-lead Gate 1 at `99`), yet green-build conversion (`Res. / Gate 1`) plunges from **82.3%** (`GPT-6.2 Astra`) and **78.9%** (`GPT-6.2 Sol`) to **26.8%** (`Gemini 3.8 Flash`) and **29.2%** (`DeepSeek-V4.1-Flash-1017`).
 > - **Sharp tier separation & generational leaps**: The 9-model frontier tier spans **67%–79%**, led by `GPT-6.2 Astra` (**79%**) and `GPT-6.2 Sol` (**75%**), followed by `Claude Fable 5.2` (**72%**), `GPT-6.1 Terra` (**71%**), `GPT-6 Astra` (**70%**), `GPT-6.1 Sol` (**69%**), `Claude Sonnet 5.6` (**68%**, up **+24** over `Sonnet 5.5`, `p_Holm = 0.015`), `Claude Opus 5.6` (**67%**, up **+9** over `Opus 5.5`), and `GPT-6.3 Astra` (**67%**), ahead of mid-tier models (`33%–58%`, including `Claude Opus 5.5` `58%`, `Gemini 4 Neon` `54%`, `Gemini 4 Hydrogen` & `Grok-4.7` `49%`, `Gemini 4 Carbon` & `Qwen4-Max` `46%`, `Claude Sonnet 5.5` `44%`, and open-weight leaders `Kimi-K3.1-Pro` `41%`, `Qwen3.8-2.4T-A95B` & `Kimi-K3` `38%`, and `DeepSeek-V4.1-Flash-1214` `34%`). Exact two-sided McNemar tests with Holm-Bonferroni correction separate **155 of 351** pairs (`p_Holm < 0.05`).
 > - **Cross-file design is the bottleneck**: Average resolution drops from localized **Duplication** (`58.9%`) and **Complexity** (`55.8%`) down to cross-file **Modularity** (`46.2%`) and **API Design** (`40.3%`), where top-3 proprietary models beat top-3 open-weight models by **33.3 points** (`65.3%` vs. `32.0%`).
-> - **Temporal robustness**: Across 2022–2026 PRs (`27` tasks from `2025–2026`), 26 of 27 models show no significant correlation with PR date (`Spearman rho in [-0.260, +0.101]`, all `p_Holm > 0.23`), with only `Claude Opus 5.6` showing a negative correlation on unanimous 3/3 (`rho = -0.331`, `p_Holm = 0.027`; non-significant on majority 2/3, `rho = -0.124`, `p = 0.219`).
+> - **Temporal robustness**: Across 2022–2026 PRs (`27` tasks from `2025–2026`), 26 of 27 models show no significant correlation with PR date (`Spearman rho in [-0.260, +0.101]`, all `p_Holm > 0.23`), with only `Claude Opus 5.6` showing a negative correlation on unanimous 3/3 (`rho = -0.331`, `p_Holm = 0.027`; non-significant on majority 2/3, `rho = -0.067`, `p = 0.506`).
 
 ---
 
